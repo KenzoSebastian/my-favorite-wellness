@@ -1,0 +1,79 @@
+---
+/**
+ * Kartu artikel Healthy Aging Journal.
+ *
+ * Rationale:
+ * - Seluruh kartu dapat diklik lewat "stretched link" pada judul (`after:absolute after:inset-0`),
+ *   sehingga satu tautan deskriptif (judul artikel) melayani pembaca keyboard maupun screen reader,
+ *   tanpa tautan ganda "Read more" yang tidak informatif.
+ * - Label "Baca Artikel" bersifat dekoratif visual (`aria-hidden`) karena tautan sebenarnya sudah
+ *   memuat judul artikel.
+ * - Gambar memakai `astro:assets` agar dioptimasi (format modern, dimensi tetap, tanpa CLS).
+ */
+import { Image } from 'astro:assets';
+import type { Locale } from '../../data/navigation';
+import { CATEGORY_LABELS, getArticleSlug, type ArticleEntry } from '../../lib/articles';
+import { getArticleDetailPath } from '../../lib/i18n';
+
+interface Props {
+  entry: ArticleEntry;
+  lang: Locale;
+  readMoreLabel?: string;
+}
+
+const { entry, lang, readMoreLabel } = Astro.props;
+const { data } = entry;
+
+const href = getArticleDetailPath(lang, getArticleSlug(entry));
+const categoryLabel = CATEGORY_LABELS[lang][data.category];
+const resolvedReadMore = readMoreLabel ?? (lang === 'id' ? 'Baca Artikel' : 'Read Article');
+---
+
+<article
+  class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-canvas transition-shadow duration-200 hover:shadow-md has-focus-visible:shadow-md has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent"
+  data-category={data.category}
+>
+  <div class="overflow-hidden bg-surface-mist">
+    <Image
+      src={data.coverImage}
+      alt={data.coverAlt}
+      width={720}
+      height={540}
+      widths={[360, 540, 720]}
+      sizes="(min-width: 1024px) 24rem, (min-width: 640px) 50vw, 100vw"
+      loading="lazy"
+      decoding="async"
+      class="aspect-4/3 w-full object-cover transition-transform duration-500 group-hover:scale-103 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+    />
+  </div>
+
+  <div class="flex flex-1 flex-col p-5 sm:p-6">
+    <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-slate-deep">
+      <span
+        class="inline-flex items-center rounded-full bg-accent-tint px-3 py-1 font-semibold tracking-wide text-accent-accessible"
+      >
+        {categoryLabel}
+      </span>
+      <span>{data.readingTime}</span>
+    </div>
+
+    <h3 class="mt-4 font-display text-2xl leading-snug font-semibold text-ink">
+      <a
+        href={href}
+        class="after:absolute after:inset-0 focus-visible:outline-none"
+      >
+        {data.title}
+      </a>
+    </h3>
+
+    <p class="mt-3 line-clamp-3 text-sm leading-relaxed text-ink-muted">{data.description}</p>
+
+    <span
+      aria-hidden="true"
+      class="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-accent-accessible transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none"
+    >
+      {resolvedReadMore}
+      <span>→</span>
+    </span>
+  </div>
+</article>

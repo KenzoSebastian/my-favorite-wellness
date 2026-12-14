@@ -1,0 +1,203 @@
+---
+/**
+ * Halaman indeks Healthy Aging Journal: header, filter kategori, grid kartu, empty-state, dan CTA lembut.
+ *
+ * Rationale:
+ * - Filter berjalan murni di klien dengan atribut `hidden` pada item, sehingga seluruh artikel tetap
+ *   ada di HTML statis (crawlable) dan halaman tetap berguna bila JavaScript tidak aktif.
+ * - Chip memakai `<button aria-pressed>` (pola toggle) dan area status `role="status"` agar perubahan
+ *   hasil filter diumumkan ke screen reader tanpa memindahkan fokus.
+ * - Hanya kategori yang benar-benar dipakai artikel yang ditampilkan agar tidak ada chip kosong.
+ */
+import type { Locale } from '../../data/navigation';
+import { HOME_COPY } from '../../data/home';
+import { CATEGORY_LABELS, type ArticleCategory, type ArticleEntry } from '../../lib/articles';
+import { getLocalizedHomePath } from '../../lib/i18n';
+import ArticleCard from './ArticleCard.astro';
+
+interface Props {
+  lang: Locale;
+  articles: ArticleEntry[];
+}
+
+const { lang, articles } = Astro.props;
+
+const UI = {
+  en: {
+    pageTitle: 'Healthy Aging Journal',
+    filterAria: 'Filter articles by topic',
+    emptyTitle: 'No articles in this topic yet',
+    emptyBody: 'New reading is added regularly. Try another topic or view all articles.',
+    statusOne: '{count} article shown',
+    statusMany: '{count} articles shown',
+    ctaHeading: 'Prefer guidance shaped around your own routine?',
+    ctaBody:
+      'Share your goals in a short consultation request. We will help you choose realistic next steps for your daily nutrition, movement, and recovery.',
+    ctaLabel: 'Book a Consultation',
+  },
+  id: {
+    pageTitle: 'Jurnal Healthy Aging',
+    filterAria: 'Saring artikel berdasarkan topik',
+    emptyTitle: 'Belum ada artikel pada topik ini',
+    emptyBody: 'Bacaan baru ditambahkan secara berkala. Coba topik lain atau lihat semua artikel.',
+    statusOne: '{count} artikel ditampilkan',
+    statusMany: '{count} artikel ditampilkan',
+    ctaHeading: 'Ingin panduan yang disusun sesuai rutinitas Anda?',
+    ctaBody:
+      'Ceritakan tujuan Anda lewat formulir konsultasi singkat. Kami bantu menentukan langkah realistis untuk nutrisi, aktivitas, dan pemulihan harian Anda.',
+    ctaLabel: 'Jadwalkan Konsultasi',
+  },
+} as const;
+
+const ui = UI[lang];
+const intro = HOME_COPY[lang].journalPreview;
+const labels = CATEGORY_LABELS[lang];
+
+const ALL_CATEGORIES: ArticleCategory[] = [
+  'fat-loss',
+  'metabolic-health',
+  'healthy-aging',
+  'nutrition',
+  'muscle-mass',
+];
+const usedCategories = new Set(articles.map((entry) => entry.data.category));
+const filters: Array<{ key: 'all' | ArticleCategory; label: string }> = [
+  { key: 'all', label: labels.all },
+  ...ALL_CATEGORIES.filter((category) => usedCategories.has(category)).map((category) => ({
+    key: category,
+    label: labels[category],
+  })),
+];
+
+const initialStatus = (articles.length === 1 ? ui.statusOne : ui.statusMany).replace(
+  '{count}',
+  String(articles.length)
+);
+---
+
+<section class="section-band" aria-labelledby="journal-heading">
+  <div class="container-editorial">
+    <header class="max-w-3xl">
+      <p class="eyebrow-label">{intro.eyebrow}</p>
+      <h1
+        id="journal-heading"
+        class="mt-3 font-display text-5xl leading-tight font-semibold tracking-tight text-ink md:text-6xl"
+      >
+        {ui.pageTitle}
+      </h1>
+      <p class="mt-5 text-lg text-ink-muted">{intro.intro}</p>
+    </header>
+
+    <div
+      class="mt-10 flex flex-wrap gap-2.5"
+      role="group"
+      aria-label={ui.filterAria}
+      data-journal-filters
+    >
+      {
+        filters.map((filter, index) => (
+          <button
+            type="button"
+            data-filter={filter.key}
+            aria-pressed={index === 0 ? 'true' : 'false'}
+            class="inline-flex min-h-11 items-center rounded-full border border-border bg-canvas px-5 py-2 text-sm font-medium text-ink-muted transition-colors hover:border-slate hover:text-ink aria-pressed:border-accent-accessible aria-pressed:bg-accent-accessible aria-pressed:text-white"
+          >
+            {filter.label}
+          </button>
+        ))
+      }
+    </div>
+
+    <p
+      class="sr-only"
+      role="status"
+      aria-live="polite"
+      data-filter-status
+      data-status-one={ui.statusOne}
+      data-status-many={ui.statusMany}
+    >
+      {initialStatus}
+    </p>
+
+    <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8" data-article-list>
+      {
+        articles.map((entry) => (
+          <li data-article-item data-category={entry.data.category}>
+            <ArticleCard entry={entry} lang={lang} readMoreLabel={intro.readMoreLabel} />
+          </li>
+        ))
+      }
+    </ul>
+
+    <div
+      class="mt-8 rounded-2xl border border-border bg-canvas-subtle p-8 text-center"
+      data-filter-empty
+      hidden={articles.length > 0}
+    >
+      <p class="font-display text-2xl font-semibold text-ink">{ui.emptyTitle}</p>
+      <p class="mt-2 text-ink-muted">{ui.emptyBody}</p>
+    </div>
+
+    <aside
+      class="mt-16 rounded-3xl border border-border bg-accent-tint/55 p-8 sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-10"
+      aria-labelledby="journal-cta-heading"
+    >
+      <div class="max-w-2xl">
+        <h2
+          id="journal-cta-heading"
+          class="font-display text-3xl leading-tight font-semibold text-ink"
+        >
+          {ui.ctaHeading}
+        </h2>
+        <p class="mt-3 text-ink-muted">{ui.ctaBody}</p>
+      </div>
+      <a href={getLocalizedHomePath(lang, 'consultation')} class="btn-primary mt-6 lg:mt-0">
+        {ui.ctaLabel}
+      </a>
+    </aside>
+  </div>
+</section>
+
+<script>
+  /**
+   * Penyaring kartu berdasarkan kategori. Tidak ada dependensi; state hanya berupa
+   * atribut `aria-pressed` pada chip dan atribut `hidden` pada item artikel.
+   */
+  function initJournalFilter(): void {
+    const filterGroup = document.querySelector<HTMLElement>('[data-journal-filters]');
+    if (!filterGroup) return;
+
+    const buttons = Array.from(filterGroup.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const items = Array.from(document.querySelectorAll<HTMLElement>('[data-article-item]'));
+    const emptyState = document.querySelector<HTMLElement>('[data-filter-empty]');
+    const status = document.querySelector<HTMLElement>('[data-filter-status]');
+
+    function applyFilter(selected: string): void {
+      let visibleCount = 0;
+
+      for (const item of items) {
+        const matches = selected === 'all' || item.dataset.category === selected;
+        item.hidden = !matches;
+        if (matches) visibleCount += 1;
+      }
+
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', String(button.dataset.filter === selected));
+      }
+
+      if (emptyState) emptyState.hidden = visibleCount > 0;
+
+      if (status) {
+        const template =
+          (visibleCount === 1 ? status.dataset.statusOne : status.dataset.statusMany) ?? '';
+        status.textContent = template.replace('{count}', String(visibleCount));
+      }
+    }
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => applyFilter(button.dataset.filter ?? 'all'));
+    }
+  }
+
+  initJournalFilter();
+</script>

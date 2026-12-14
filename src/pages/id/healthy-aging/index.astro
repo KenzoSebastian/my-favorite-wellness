@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import JournalIndex from '../../../components/journal/JournalIndex.astro';
+import { BRAND, SITE_URL } from '../../../data/site';
+import { getPublishedArticles } from '../../../lib/articles';
+import { getJournalIndexPath, getLocalizedHomePath } from '../../../lib/i18n';
+import { buildBreadcrumbJsonLd } from '../../../lib/seo';
+
+const lang = 'id';
+const articles = await getPublishedArticles(lang);
+const origin = SITE_URL.replace(/\/+$/, '');
+const indexPath = getJournalIndexPath(lang);
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+  { name: 'Beranda', url: `${origin}${getLocalizedHomePath(lang)}` },
+  { name: 'Healthy Aging', url: `${origin}${indexPath}` },
+]);
+---
+
+<BaseLayout
+  lang={lang}
+  title={`Jurnal Healthy Aging | ${BRAND.fullName}`}
+  description="Bacaan praktis seputar fat loss, kesehatan metabolisme, nutrisi, dan massa otot untuk wanita usia 35 hingga 55 tahun, disusun sebagai edukasi wellness umum."
+  canonicalPath={indexPath}
+  alternatePaths={{ en: '/healthy-aging', id: '/id/healthy-aging' }}
+  jsonLd={[breadcrumbJsonLd]}
+>
+  <JournalIndex lang={lang} articles={articles} />
+</BaseLayout>

@@ -195,33 +195,33 @@ Persetujuan atas plan ini mencakup penunjukan dua reviewer independen lintas kel
 ### [ ] Fase 4 — Healthy Aging Journal (10 Artikel EN/ID + Indeks & Detail)
 > Delegasi: worker (`claudeAgent/claude-sonnet-5-5`, worktree terpisah, paralel di Gelombang 2)
 
-- [ ] **Tulis 5 Artikel SEO English (`src/content/articles/en/*.md`):**
+- [x] **Tulis 5 Artikel SEO English (`src/content/articles/en/*.md`):**
   1. `fat-loss-for-women-over-35.md` (`translationKey: 'fat-loss-women-35'`, `category: 'fat-loss'`, `featured: true`)
   2. `how-to-support-metabolic-health.md` (`translationKey: 'support-metabolic-health'`, `category: 'metabolic-health'`, `featured: true`)
   3. `healthy-aging-for-women.md` (`translationKey: 'healthy-aging-women'`, `category: 'healthy-aging'`, `featured: true`)
   4. `nutrition-and-weight-management.md` (`translationKey: 'nutrition-weight-management'`, `category: 'nutrition'`, `featured: false`)
   5. `maintaining-muscle-mass.md` (`translationKey: 'maintaining-muscle-mass'`, `category: 'muscle-mass'`, `featured: false`)
-- [ ] **Tulis 5 Artikel SEO Bahasa Indonesia (`src/content/articles/id/*.md`):**
+- [x] **Tulis 5 Artikel SEO Bahasa Indonesia (`src/content/articles/id/*.md`):**
   1. `fat-loss-wanita-usia-35-ke-atas.md` (`translationKey: 'fat-loss-women-35'`, `category: 'fat-loss'`, `featured: true`)
   2. `cara-mendukung-kesehatan-metabolisme.md` (`translationKey: 'support-metabolic-health'`, `category: 'metabolic-health'`, `featured: true`)
   3. `healthy-aging-untuk-wanita.md` (`translationKey: 'healthy-aging-women'`, `category: 'healthy-aging'`, `featured: true`)
   4. `nutrisi-dan-manajemen-berat-badan.md` (`translationKey: 'nutrition-weight-management'`, `category: 'nutrition'`, `featured: false`)
   5. `menjaga-massa-otot-seiring-usia.md` (`translationKey: 'maintaining-muscle-mass'`, `category: 'muscle-mass'`, `featured: false`)
-- [ ] **Aturan Mutlak Isi 10 Artikel:**
+- [x] **Aturan Mutlak Isi 10 Artikel:**
   - Panjang substansial terstruktur (`650–900` kata per artikel dengan `H2`, `H3`, poin praktis harian yang edukatif & berbasis pemahaman sains).
   - Nol penyebutan merek produk/suplemen pihak ketiga, nol klaim medis/diagnosis/pengobatan penyakit, nol janji penurunan angka berat badan, nol AI tells (tanpa *not just/bukan sekadar*, *no X no Y*, *game-changer*, *revolusioner*, dan nol em-dash pada judul/subjudul).
   - Frontmatter `coverImage` mengacu ke `../../../assets/images/<file>.jpg` sesuai topiknya.
-- [ ] **Buat Komponen Journal (`src/components/journal/`):**
-  - [ ] `ArticleCard.astro`: kartu editorial bersih dengan cover `<Image />`, kategori pill, reading time, judul, ringkasan, dan link deskriptif.
-  - [ ] `JournalPreview.astro`: seksi `id="healthy-aging"` untuk Homepage yang menampilkan 3 artikel `featured` sesuai locale + tombol CTA `"View All Articles"` (`/healthy-aging`) atau `"Lihat Semua Artikel"` (`/id/healthy-aging`).
-  - [ ] `JournalIndex.astro`: layout daftar artikel lengkap + chip filter kategori vanilla TS (`All` + 5 kategori, mendukung status `aria-pressed`, empty-state message aman, dan URL/state sinkron).
-  - [ ] `ArticleDetail.astro`: template baca nyaman (maksimal `68ch`, ukuran `17px–18px`), breadcrumb (`Home > Healthy Aging > [Judul]`), tanggal terbit, waktu baca, isi artikel ter-render rapi, kotak CTA konsultasi lembut menuju `/#consultation` / `/id/#consultation`, *Non-Medical Wellness Disclaimer*, serta artikel terkait lainnya.
-- [ ] **Buat Halaman Rute Blog (`src/pages/healthy-aging/` & `src/pages/id/healthy-aging/`):**
-  - [ ] `src/pages/healthy-aging/index.astro` & `src/pages/id/healthy-aging/index.astro` (saling tertaut via `alternatePaths` `EN ↔ ID`).
-  - [ ] `src/pages/healthy-aging/[slug].astro` & `src/pages/id/healthy-aging/[slug].astro` menggunakan `getStaticPaths()`, memetakan `alternatePaths` via `findTranslatedArticleUrl()`, dan menyisipkan JSON-LD `Article` + `BreadcrumbList`.
-- [ ] **Verifikasi Fase 4 (oleh Worker di worktree, lalu Lead saat integrasi):**
-  - [ ] Cek TypeScript & Content Collections validation via `bun run check` dan `bun run build` (`PASS`, seluruh 10 halaman detail + 2 index artikel terbangun di `dist/`).
-  - [ ] Lead mengintegrasikan patch Worker C ke checkout utama, memverifikasi gabungan **Gelombang 2 (`F2 + F3 + F4`)** berjalan mulus bersama, membuat commit lokal F4 (`feat(journal): add 10 bilingual healthy aging articles, index filters, and detail routes`), lalu membersihkan seluruh worktree sementara Gelombang 2 (`git worktree remove` + verifikasi `git worktree list`).
+- [x] **Buat Komponen Journal (`src/components/journal/`):**
+  - [x] `ArticleCard.astro`: kartu editorial bersih dengan cover `<Image />`, kategori pill, reading time, judul, ringkasan, dan link deskriptif.
+  - [x] `JournalPreview.astro`: seksi `id="healthy-aging"` untuk Homepage yang menampilkan 3 artikel `featured` sesuai locale + tombol CTA `"View All Articles"` (`/healthy-aging`) atau `"Lihat Semua Artikel"` (`/id/healthy-aging`).
+  - [x] `JournalIndex.astro`: layout daftar artikel lengkap + chip filter kategori vanilla TS (`All` + 5 kategori, mendukung status `aria-pressed`, empty-state message aman, dan URL/state sinkron).
+  - [x] `ArticleDetail.astro`: template baca nyaman (maksimal `68ch`, ukuran `17px–18px`), breadcrumb (`Home > Healthy Aging > [Judul]`), tanggal terbit, waktu baca, isi artikel ter-render rapi, kotak CTA konsultasi lembut menuju `/#consultation` / `/id/#consultation`, *Non-Medical Wellness Disclaimer*, serta artikel terkait lainnya.
+- [x] **Buat Halaman Rute Blog (`src/pages/healthy-aging/` & `src/pages/id/healthy-aging/`):**
+  - [x] `src/pages/healthy-aging/index.astro` & `src/pages/id/healthy-aging/index.astro` (saling tertaut via `alternatePaths` `EN ↔ ID`).
+  - [x] `src/pages/healthy-aging/[slug].astro` & `src/pages/id/healthy-aging/[slug].astro` menggunakan `getStaticPaths()`, memetakan `alternatePaths` via `findTranslatedArticleUrl()`, dan menyisipkan JSON-LD `Article` + `BreadcrumbList`.
+- [x] **Verifikasi Fase 4 (oleh Worker di worktree, lalu Lead saat integrasi):**
+  - [x] Cek TypeScript & Content Collections validation via `bun run check` dan `bun run build` (`PASS`, seluruh 10 halaman detail + 2 index artikel terbangun di `dist/`).
+  - [x] Lead mengintegrasikan patch Worker C ke checkout utama, memverifikasi gabungan **Gelombang 2 (`F2 + F3 + F4`)** berjalan mulus bersama, membuat commit lokal F4 (`feat(journal): add 10 bilingual healthy aging articles, index filters, and detail routes`), lalu membersihkan seluruh worktree sementara Gelombang 2 (`git worktree remove` + verifikasi `git worktree list`).
 
 ---
 

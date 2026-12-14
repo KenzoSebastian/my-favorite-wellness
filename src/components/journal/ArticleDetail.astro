@@ -1,0 +1,180 @@
+---
+/**
+ * Tampilan detail satu artikel Healthy Aging Journal.
+ *
+ * Rationale:
+ * - Judul `<h1>` dirender di sini (bukan dari Markdown) supaya seluruh artikel punya hierarki heading
+ *   seragam: H1 dari frontmatter, H2/H3 dari isi Markdown.
+ * - Disclaimer non-medis wajib tampil di halaman detail sesuai aturan kepatuhan brand, memakai
+ *   `WELLNESS_DISCLAIMER` sebagai satu-satunya sumber teks.
+ * - Breadcrumb memakai `<nav aria-label>` + `<ol>` dan `aria-current="page"` pada item terakhir;
+ *   data JSON-LD-nya dibangun terpisah di halaman rute.
+ */
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import type { Locale } from '../../data/navigation';
+import { WELLNESS_DISCLAIMER } from '../../data/site';
+import {
+  CATEGORY_LABELS,
+  formatArticleDate,
+  type ArticleEntry,
+} from '../../lib/articles';
+import { getJournalIndexPath, getLocalizedHomePath } from '../../lib/i18n';
+import ArticleCard from './ArticleCard.astro';
+
+interface Props {
+  lang: Locale;
+  entry: ArticleEntry;
+  relatedArticles: ArticleEntry[];
+}
+
+const { lang, entry, relatedArticles } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+
+const UI = {
+  en: {
+    breadcrumbAria: 'Breadcrumb',
+    home: 'Home',
+    journal: 'Healthy Aging',
+    disclaimerAria: 'Non-medical wellness disclaimer',
+    ctaHeading: 'Want this applied to your own routine?',
+    ctaBody:
+      'A short consultation helps you turn general education into steps that fit your schedule, food preferences, and energy levels.',
+    ctaLabel: 'Book a Consultation',
+    relatedHeading: 'Keep Reading',
+    backToJournal: 'Back to all articles',
+    readMore: 'Read Article',
+  },
+  id: {
+    breadcrumbAria: 'Breadcrumb',
+    home: 'Beranda',
+    journal: 'Healthy Aging',
+    disclaimerAria: 'Penafian wellness non-medis',
+    ctaHeading: 'Ingin menerapkannya sesuai rutinitas Anda?',
+    ctaBody:
+      'Konsultasi singkat membantu mengubah edukasi umum menjadi langkah yang cocok dengan jadwal, selera makan, dan tingkat energi Anda.',
+    ctaLabel: 'Jadwalkan Konsultasi',
+    relatedHeading: 'Baca Juga',
+    backToJournal: 'Kembali ke semua artikel',
+    readMore: 'Baca Artikel',
+  },
+} as const;
+
+const ui = UI[lang];
+const categoryLabel = CATEGORY_LABELS[lang][data.category];
+const publishedLabel = formatArticleDate(data.publishedAt, lang);
+const related = relatedArticles.slice(0, 2);
+---
+
+<div class="section-band pt-10 lg:pt-14">
+  <div class="container-editorial">
+    <nav aria-label={ui.breadcrumbAria} class="text-sm text-slate-deep">
+      <ol class="flex flex-wrap items-center gap-x-2 gap-y-1">
+        <li>
+          <a
+            href={getLocalizedHomePath(lang)}
+            class="inline-flex min-h-11 items-center underline-offset-4 hover:text-ink hover:underline"
+          >
+            {ui.home}
+          </a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li>
+          <a
+            href={getJournalIndexPath(lang)}
+            class="inline-flex min-h-11 items-center underline-offset-4 hover:text-ink hover:underline"
+          >
+            {ui.journal}
+          </a>
+        </li>
+        <li aria-hidden="true">/</li>
+        <li class="max-w-full truncate text-ink" aria-current="page">{data.title}</li>
+      </ol>
+    </nav>
+
+    <header class="mx-auto mt-4 max-w-3xl">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-slate-deep">
+        <span
+          class="inline-flex items-center rounded-full bg-accent-tint px-3 py-1 text-xs font-semibold tracking-wide text-accent-accessible"
+        >
+          {categoryLabel}
+        </span>
+        <time datetime={data.publishedAt.toISOString()}>{publishedLabel}</time>
+        <span aria-hidden="true">•</span>
+        <span>{data.readingTime}</span>
+      </div>
+      <h1
+        id="article-title"
+        class="mt-5 font-display text-4xl leading-tight font-semibold tracking-tight text-ink md:text-5xl"
+      >
+        {data.title}
+      </h1>
+      <p class="mt-5 text-lg text-ink-muted">{data.description}</p>
+    </header>
+
+    <figure class="mx-auto mt-10 max-w-5xl">
+      <Image
+        src={data.coverImage}
+        alt={data.coverAlt}
+        width={1200}
+        height={675}
+        widths={[640, 960, 1200]}
+        sizes="(min-width: 1024px) 64rem, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="aspect-video w-full rounded-3xl object-cover"
+      />
+    </figure>
+
+    <div class="mx-auto mt-12 max-w-3xl">
+      <div class="prose-article">
+        <Content />
+      </div>
+    </div>
+
+    <aside
+      class="mx-auto mt-14 max-w-3xl rounded-2xl border border-border bg-accent-tint/55 p-5 sm:p-6"
+      aria-label={ui.disclaimerAria}
+    >
+      <p class="text-xs leading-relaxed text-ink-muted">{WELLNESS_DISCLAIMER[lang]}</p>
+    </aside>
+
+    <aside
+      class="mx-auto mt-8 max-w-3xl rounded-3xl border border-border bg-canvas-subtle p-8 sm:p-10"
+      aria-labelledby="article-cta-heading"
+    >
+      <h2
+        id="article-cta-heading"
+        class="font-display text-3xl leading-tight font-semibold text-ink"
+      >
+        {ui.ctaHeading}
+      </h2>
+      <p class="mt-3 text-ink-muted">{ui.ctaBody}</p>
+      <div class="mt-6 flex flex-wrap items-center gap-4">
+        <a href={getLocalizedHomePath(lang, 'consultation')} class="btn-primary">{ui.ctaLabel}</a>
+        <a href={getJournalIndexPath(lang)} class="btn-secondary">{ui.backToJournal}</a>
+      </div>
+    </aside>
+
+    {
+      related.length > 0 && (
+        <section class="mt-20" aria-labelledby="related-heading">
+          <h2
+            id="related-heading"
+            class="font-display text-3xl leading-tight font-semibold text-ink"
+          >
+            {ui.relatedHeading}
+          </h2>
+          <ul class="mt-8 grid gap-6 sm:grid-cols-2 lg:gap-8">
+            {related.map((item) => (
+              <li>
+                <ArticleCard entry={item} lang={lang} readMoreLabel={ui.readMore} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </div>
+</div>

@@ -1,0 +1,57 @@
+---
+/**
+ * Seksi pratinjau Healthy Aging Journal untuk halaman beranda (EN/ID).
+ *
+ * Rationale:
+ * - Teks seksi diambil dari `HOME_COPY[lang].journalPreview` agar copywriting tetap satu sumber.
+ * - Artikel diambil dari `getFeaturedArticles(lang, 3)`; helper sudah menutup kasus jumlah
+ *   artikel unggulan kurang dari 3 dengan artikel terbaru lain.
+ * - `id="healthy-aging"` dipertahankan sebagai jangkar tetap untuk tautan internal dari beranda.
+ */
+import type { Locale } from '../../data/navigation';
+import { HOME_COPY } from '../../data/home';
+import { getFeaturedArticles } from '../../lib/articles';
+import { getJournalIndexPath } from '../../lib/i18n';
+import ArticleCard from './ArticleCard.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const copy = HOME_COPY[lang].journalPreview;
+const articles = await getFeaturedArticles(lang, 3);
+---
+
+<section
+  id="healthy-aging"
+  aria-labelledby="journal-preview-heading"
+  class="section-band bg-canvas-subtle border-y border-border/70"
+>
+  <div class="container-editorial">
+    <div class="max-w-2xl">
+      <p class="eyebrow-label">{copy.eyebrow}</p>
+      <h2
+        id="journal-preview-heading"
+        class="mt-3 font-display text-4xl leading-tight font-semibold text-ink md:text-5xl"
+      >
+        {copy.heading}
+      </h2>
+      <p class="mt-4 text-ink-muted">{copy.intro}</p>
+    </div>
+
+    <ul class="mt-10 grid gap-6 md:grid-cols-3 lg:gap-8">
+      {
+        articles.map((entry) => (
+          <li>
+            <ArticleCard entry={entry} lang={lang} readMoreLabel={copy.readMoreLabel} />
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="mt-10 flex justify-center">
+      <a href={getJournalIndexPath(lang)} class="btn-primary">{copy.viewAllLabel}</a>
+    </div>
+  </div>
+</section>

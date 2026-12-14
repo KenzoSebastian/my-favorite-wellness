@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import JournalIndex from '../../components/journal/JournalIndex.astro';
+import { BRAND, SITE_URL } from '../../data/site';
+import { getPublishedArticles } from '../../lib/articles';
+import { getJournalIndexPath, getLocalizedHomePath } from '../../lib/i18n';
+import { buildBreadcrumbJsonLd } from '../../lib/seo';
+
+const lang = 'en';
+const articles = await getPublishedArticles(lang);
+const origin = SITE_URL.replace(/\/+$/, '');
+const indexPath = getJournalIndexPath(lang);
+
+const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+  { name: 'Home', url: `${origin}${getLocalizedHomePath(lang)}` },
+  { name: 'Healthy Aging', url: `${origin}${indexPath}` },
+]);
+---
+
+<BaseLayout
+  lang={lang}
+  title={`Healthy Aging Journal | ${BRAND.fullName}`}
+  description="Practical reading on fat loss, metabolic health, nutrition, and muscle mass for women aged 35 to 55, written for general wellness education."
+  canonicalPath={indexPath}
+  alternatePaths={{ en: '/healthy-aging', id: '/id/healthy-aging' }}
+  jsonLd={[breadcrumbJsonLd]}
+>
+  <JournalIndex lang={lang} articles={articles} />
+</BaseLayout>
