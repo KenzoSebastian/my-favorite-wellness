@@ -1,6 +1,6 @@
 # PLANMYFAVORITEWEB — Implementasi Website Bilingual MY FAVORITE – AGE WELL TRANSFORMATION
 
-> **Status:** IN PROGRESS
+> **Status:** IMPLEMENTED — AWAITING APPROVAL
 > **Goal:** Membangun website bilingual (`EN` `/` & `ID` `/id/`) yang utuh, cepat, aksesibel (WCAG 2.1 AA), patuh regulasi wellness non-medis, bebas penyebutan merek pihak ketiga, dan siap produksi untuk **MY FAVORITE – AGE WELL TRANSFORMATION** berdasarkan [docs/PRD.md](../PRD.md).
 > **Mode:** ORKESTRASI (dipilih Kenzo, 2026-12-14)
 > **Baseline Commit:** `a7b780fe14b956a4672bd9382ce740d484909cd8` (branch: `main`)
@@ -252,22 +252,22 @@ Persetujuan atas plan ini mencakup penunjukan dua reviewer independen lintas kel
 ### [ ] Fase 5B — Review Silang Lintas Model, Audit Kualitas/Compliance, & Sinkronisasi Docs
 > Delegasi: review silang (Lead + Reviewer 1 `claudeAgent/claude-opus-5-5` & Reviewer 2 `codex/gpt-6.2-sol` read-only)
 
-- [ ] **Dispatch Review Silang Lintas Model (`git diff a7b780fe14b956a4672bd9382ce740d484909cd8..HEAD`):**
-  - [ ] Kirim brief independen tanpa kesimpulan Lead ke **Reviewer 1 (`claudeAgent/claude-opus-5-5`)** dan **Reviewer 2 (`codex/gpt-6.2-sol`)**, menyertakan path skill `edge-case-hunter` dan playbook masing-masing (§2).
-  - [ ] Dedupe dan verifikasi silang setiap temuan `blocker`/`major` langsung di kode `path:line` oleh Lead.
-  - [ ] Perbaiki seluruh temuan valid `blocker`/`major` dan jalankan ulang verifikasi dalam commit terpisah (`fix: ...`). (Maksimal 2 putaran review sesuai `review-protocol.md` §4.)
-- [ ] **Verifikasi Statis, Payload, & Compliance Final (setelah seluruh edit kode selesai):**
-  - [ ] `bun run check` → `PASS` (`0 errors`, `0 warnings`).
-  - [ ] `bun run build` → `PASS` (seluruh rute EN & ID terbangun tanpa error aset maupun Zod schema).
-  - [ ] Cek total ukuran bundle JS klien di `dist/_astro/*.js` (target `< 15 KB` gzipped sesuai `docs/PRD.md` §8.1).
-  - [ ] Jalankan compliance keyword scan (`Select-String`) pada seluruh `src/` & `public/` (0 penyebutan merek pihak ketiga, 0 klaim pengobatan medis/penyembuhan, 0 AI tells terlarang, 0 em-dash pada headline/CTA).
-- [ ] **Sinkronisasi Dokumentasi & Tracking (`docs/` + `.changelog/` + `laporan.md`):**
-  - [ ] Perbarui `docs/DESIGN-SYSTEM.md` mengekstrak seluruh skala tipografi, tombol, kartu editorial, dan komponen aktual dari `src/styles/global.css` & komponen.
-  - [ ] Perbarui `docs/PROJECT-STRUCTURE.md` agar pohon direktori dan tabel tanggung jawab modul mencerminkan 100% berkas aktual di disk.
-  - [ ] Buat 1 entri `.changelog/` terpadu untuk seluruh implementasi `PLANMYFAVORITEWEB` dan perbarui `laporan.md` ke status `IMPLEMENTED — AWAITING APPROVAL` (commit terpisah `docs:`).
-- [ ] **Siapkan Checklist Uji UI Manual untuk Kenzo (`quality-verification`):**
-  - [ ] Susun checklist terstruktur menguji mobile (`360px`) & desktop (`1280px+`), switcher `EN | ID` lintas homepage & artikel, filter kategori blog, CTA program auto-fill, form WhatsApp + fallback popup-blocker, dan navigasi keyboard.
-- [ ] **Hentikan & Lapor:** Status plan diubah menjadi `IMPLEMENTED — AWAITING APPROVAL` (tanpa push; Kenzo mereview hasil akhir, menguji UI secara manual, lalu menyetujui & push sendiri).
+- [x] **Dispatch Review Silang Lintas Model (`git diff a7b780fe14b956a4672bd9382ce740d484909cd8..HEAD`):**
+  - [x] Kirim brief independen tanpa kesimpulan Lead ke **Reviewer 1 (`claudeAgent/claude-opus-5-5`)** dan **Reviewer 2 (`codex/gpt-6.2-sol`)**, menyertakan path skill `edge-case-hunter` dan playbook masing-masing (§2).
+  - [x] Dedupe dan verifikasi silang setiap temuan `blocker`/`major` langsung di kode `path:line` oleh Lead.
+  - [x] Perbaiki seluruh temuan valid `blocker`/`major` dan jalankan ulang verifikasi dalam commit terpisah (`fix: ...`). (Maksimal 2 putaran review sesuai `review-protocol.md` §4.)
+- [x] **Verifikasi Statis, Payload, & Compliance Final (setelah seluruh edit kode selesai):**
+  - [x] `bun run check` → `PASS` (`0 errors`, `0 warnings`).
+  - [x] `bun run build` → `PASS` (seluruh rute EN & ID terbangun tanpa error aset maupun Zod schema).
+  - [x] Cek total ukuran bundle JS klien di `dist/_astro/*.js` (target `< 15 KB` gzipped sesuai `docs/PRD.md` §8.1).
+  - [x] Jalankan compliance keyword scan (`Select-String`) pada seluruh `src/` & `public/` (0 penyebutan merek pihak ketiga, 0 klaim pengobatan medis/penyembuhan, 0 AI tells terlarang, 0 em-dash pada headline/CTA).
+- [x] **Sinkronisasi Dokumentasi & Tracking (`docs/` + `.changelog/` + `laporan.md`):**
+  - [x] Perbarui `docs/DESIGN-SYSTEM.md` mengekstrak seluruh skala tipografi, tombol, kartu editorial, dan komponen aktual dari `src/styles/global.css` & komponen.
+  - [x] Perbarui `docs/PROJECT-STRUCTURE.md` agar pohon direktori dan tabel tanggung jawab modul mencerminkan 100% berkas aktual di disk.
+  - [x] Buat 1 entri `.changelog/` terpadu untuk seluruh implementasi `PLANMYFAVORITEWEB` dan perbarui `laporan.md` ke status `IMPLEMENTED — AWAITING APPROVAL` (commit terpisah `docs:`).
+- [x] **Siapkan Checklist Uji UI Manual untuk Kenzo (`quality-verification`):**
+  - [x] Susun checklist terstruktur menguji mobile (`360px`) & desktop (`1280px+`), switcher `EN | ID` lintas homepage & artikel, filter kategori blog, CTA program auto-fill, form WhatsApp + fallback popup-blocker, dan navigasi keyboard.
+- [x] **Hentikan & Lapor:** Status plan diubah menjadi `IMPLEMENTED — AWAITING APPROVAL` (tanpa push; Kenzo mereview hasil akhir, menguji UI secara manual, lalu menyetujui & push sendiri).
 
 ---
 
