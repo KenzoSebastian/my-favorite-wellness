@@ -13,7 +13,7 @@ export const NAV_ITEMS: Record<Locale, NavItem[]> = {
     { id: 'about', label: 'About Us', path: '/', hash: 'about' },
     { id: 'approach', label: 'Our Approach', path: '/', hash: 'approach' },
     { id: 'programs', label: 'Wellness Programs', path: '/', hash: 'programs' },
-    { id: 'journal', label: 'Healthy Aging', path: '/healthy-aging' },
+    { id: 'journal', label: 'Healthy Aging', path: '/healthy-aging/' },
     { id: 'contact', label: 'Contact', path: '/', hash: 'consultation' },
   ],
   id: [
@@ -21,7 +21,7 @@ export const NAV_ITEMS: Record<Locale, NavItem[]> = {
     { id: 'about', label: 'Tentang Kami', path: '/id/', hash: 'about' },
     { id: 'approach', label: 'Pendekatan', path: '/id/', hash: 'approach' },
     { id: 'programs', label: 'Program Wellness', path: '/id/', hash: 'programs' },
-    { id: 'journal', label: 'Healthy Aging', path: '/id/healthy-aging' },
+    { id: 'journal', label: 'Healthy Aging', path: '/id/healthy-aging/' },
     { id: 'contact', label: 'Kontak', path: '/id/', hash: 'consultation' },
   ],
 };
@@ -33,6 +33,7 @@ export interface NavUiCopy {
   menuOpenLabel: string;
   menuCloseLabel: string;
   primaryNavAria: string;
+  mobileDrawerAria: string;
   mobileNavAria: string;
   languageSwitchAria: string;
   footerQuickLinksTitle: string;
@@ -48,7 +49,8 @@ export const NAV_UI: Record<Locale, NavUiCopy> = {
     menuOpenLabel: 'Open navigation menu',
     menuCloseLabel: 'Close navigation menu',
     primaryNavAria: 'Primary navigation',
-    mobileNavAria: 'Mobile navigation',
+    mobileDrawerAria: 'Mobile navigation menu',
+    mobileNavAria: 'Mobile navigation links',
     languageSwitchAria: 'Language switcher',
     footerQuickLinksTitle: 'Navigation',
     footerContactTitle: 'Consultation Desk',
@@ -61,7 +63,8 @@ export const NAV_UI: Record<Locale, NavUiCopy> = {
     menuOpenLabel: 'Buka menu navigasi',
     menuCloseLabel: 'Tutup menu navigasi',
     primaryNavAria: 'Navigasi utama',
-    mobileNavAria: 'Navigasi mobile',
+    mobileDrawerAria: 'Menu navigasi mobile',
+    mobileNavAria: 'Tautan navigasi mobile',
     languageSwitchAria: 'Pilihan bahasa',
     footerQuickLinksTitle: 'Navigasi',
     footerContactTitle: 'Layanan Konsultasi',

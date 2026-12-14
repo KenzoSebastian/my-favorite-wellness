@@ -1,4 +1,6 @@
 ---
+import { getImage } from 'astro:assets';
+import journalOgSource from '../../../assets/images/article-healthy-aging.jpg';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import JournalIndex from '../../../components/journal/JournalIndex.astro';
 import { BRAND, SITE_URL } from '../../../data/site';
@@ -11,6 +13,14 @@ const articles = await getPublishedArticles(lang);
 const origin = SITE_URL.replace(/\/+$/, '');
 const indexPath = getJournalIndexPath(lang);
 
+const ogImage = await getImage({
+  src: journalOgSource,
+  width: 1200,
+  height: 630,
+  fit: 'cover',
+  format: 'jpg',
+});
+
 const breadcrumbJsonLd = buildBreadcrumbJsonLd([
   { name: 'Beranda', url: `${origin}${getLocalizedHomePath(lang)}` },
   { name: 'Healthy Aging', url: `${origin}${indexPath}` },
@@ -22,7 +32,8 @@ const breadcrumbJsonLd = buildBreadcrumbJsonLd([
   title={`Jurnal Healthy Aging | ${BRAND.fullName}`}
   description="Bacaan praktis seputar fat loss, kesehatan metabolisme, nutrisi, dan massa otot untuk wanita usia 35 hingga 55 tahun, disusun sebagai edukasi wellness umum."
   canonicalPath={indexPath}
-  alternatePaths={{ en: '/healthy-aging', id: '/id/healthy-aging' }}
+  alternatePaths={{ en: '/healthy-aging/', id: '/id/healthy-aging/' }}
+  ogImage={ogImage.src}
   jsonLd={[breadcrumbJsonLd]}
 >
   <JournalIndex lang={lang} articles={articles} />

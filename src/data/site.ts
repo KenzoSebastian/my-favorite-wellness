@@ -48,7 +48,7 @@ export const FOUNDER_PROFILE: Record<Locale, FounderProfile> = {
     sectionHeading: 'Meet the Guide Behind MY FAVORITE',
     name: 'Founder & Lead Wellness Advisor',
     roleTitle: 'Healthy Aging & Body Transformation Mentor',
-    credentials: 'Certified Lifestyle Nutrition & Metabolic Wellness Coach',
+    credentials: 'Lifestyle Nutrition & Metabolic Wellness Advisor',
     shortStory:
       'After seeing many women in their late thirties and forties struggle with restrictive diets and low energy, I focused on building a calmer, realistic approach to body transformation and everyday vitality.',
     philosophyLabel: 'Wellness Philosophy',

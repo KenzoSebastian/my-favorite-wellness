@@ -8,7 +8,7 @@
   --color-slate-deep: #596066;
   --color-accent: #2ebfa5;
   --color-accent-hover: #239b85;
-  --color-accent-accessible: #1d7e6d;
+  --color-accent-accessible: #186f60;
   --color-accent-ink: #102a26;
   --color-accent-tint: #e6f7f4;
   --color-ink: #1e2428;
@@ -63,7 +63,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-accent-accessible);
     outline-offset: 2px;
   }
 }
@@ -125,9 +125,11 @@
     transition: background-color 150ms ease, transform 150ms ease;
   }
 
-  .btn-primary:hover {
-    background-color: var(--color-accent-hover);
-    color: #ffffff;
+  @media (hover: hover) {
+    .btn-primary:hover {
+      background-color: var(--color-accent-accessible);
+      color: #ffffff;
+    }
   }
 
   .btn-secondary {
@@ -148,9 +150,11 @@
     transition: background-color 150ms ease, border-color 150ms ease;
   }
 
-  .btn-secondary:hover {
-    background-color: var(--color-canvas-subtle);
-    border-color: var(--color-slate);
+  @media (hover: hover) {
+    .btn-secondary:hover {
+      background-color: var(--color-canvas-subtle);
+      border-color: var(--color-slate);
+    }
   }
 
   .prose-article {

@@ -66,9 +66,9 @@ const contactLink = 'underline underline-offset-4 hover:text-ink';
       </p>
       <div>
         <label for="consult-name" class="font-medium">{copy.nameLabel}</label>
-        <input id="consult-name" name="name" type="text" required autocomplete="name"
+        <input id="consult-name" name="name" type="text" required maxlength="120" autocomplete="name"
           class={control} placeholder={copy.namePlaceholder} aria-describedby="consult-name-error" />
-        <p id="consult-name-error" hidden aria-live="polite" class={errorStyle}>{copy.nameError}</p>
+        <p id="consult-name-error" hidden class={errorStyle}>{copy.nameError}</p>
       </div>
       <div>
         <label for="consult-age" class="font-medium">{copy.ageRangeLabel}</label>
@@ -76,7 +76,7 @@ const contactLink = 'underline underline-offset-4 hover:text-ink';
           <option value="">{copy.ageRangePlaceholder}</option>
           {copy.ageOptions.map((age) => <option value={age}>{age}</option>)}
         </select>
-        <p id="consult-age-error" hidden aria-live="polite" class={errorStyle}>{copy.ageRangeError}</p>
+        <p id="consult-age-error" hidden class={errorStyle}>{copy.ageRangeError}</p>
       </div>
       <div>
         <label for="consult-goal" class="font-medium">{copy.goalLabel}</label>
@@ -84,11 +84,11 @@ const contactLink = 'underline underline-offset-4 hover:text-ink';
           <option value="">{copy.goalPlaceholder}</option>
           {copy.goalOptions.map((goal) => <option value={goal}>{goal}</option>)}
         </select>
-        <p id="consult-goal-error" hidden aria-live="polite" class={errorStyle}>{copy.goalError}</p>
+        <p id="consult-goal-error" hidden class={errorStyle}>{copy.goalError}</p>
       </div>
       <div>
         <label for="consult-notes" class="font-medium">{copy.notesLabel}</label>
-        <textarea id="consult-notes" name="notes" rows="3" class={control} placeholder={copy.notesPlaceholder}></textarea>
+        <textarea id="consult-notes" name="notes" rows="3" maxlength="800" class={control} placeholder={copy.notesPlaceholder}></textarea>
       </div>
       <div>
         <button type="submit" disabled class="btn-primary w-full justify-center min-h-11 cursor-pointer text-center whitespace-normal hover:bg-accent-accessible">
@@ -114,7 +114,7 @@ const contactLink = 'underline underline-offset-4 hover:text-ink';
 </section>
 
 <script>
-  import { buildConsultationMessage, buildWhatsAppUrl } from '../../lib/whatsapp';
+  import { buildConsultationMessage, buildWhatsAppUrl, sanitizeTextInput } from '../../lib/whatsapp';
 
   const form = document.querySelector<HTMLFormElement>('[data-consultation-form]');
   if (form) {
@@ -129,6 +129,7 @@ const contactLink = 'underline underline-offset-4 hover:text-ink';
     const copyButton = form.querySelector<HTMLButtonElement>('[data-wa-copy-btn]')!;
     const manualCopy = form.querySelector<HTMLTextAreaElement>('[data-manual-copy]')!;
     let lastMessage = '';
+    let lastSubmitAt = 0;
     let labelTimer: number | undefined;
 
     function resetFallback() {
@@ -142,7 +143,7 @@ const contactLink = 'underline underline-offset-4 hover:text-ink';
     }
 
     function validate(field: HTMLInputElement | HTMLSelectElement) {
-      const valid = field.value.trim() !== '';
+      const valid = sanitizeTextInput(field.value) !== '';
       field.setAttribute('aria-invalid', String(!valid));
       document.getElementById(`${field.id}-error`)!.hidden = valid;
       return valid;
@@ -177,6 +178,10 @@ const contactLink = 'underline underline-offset-4 hover:text-ink';
 
     form.addEventListener('submit', (event) => {
       event.preventDefault();
+      const now = Date.now();
+      if (now - lastSubmitAt < 500) return;
+      lastSubmitAt = now;
+
       resetFallback();
       const invalid = fields.filter((field) => !validate(field));
       if (invalid.length) {
@@ -186,15 +191,22 @@ const contactLink = 'underline underline-offset-4 hover:text-ink';
       if (!waPhone || (lang !== 'en' && lang !== 'id')) return;
 
       lastMessage = buildConsultationMessage(lang, {
-        name: name.value.trim(),
-        ageRange: age.value.trim(),
-        goal: goal.value.trim(),
-        notes: notes.value.trim(),
+        name: sanitizeTextInput(name.value),
+        ageRange: sanitizeTextInput(age.value),
+        goal: sanitizeTextInput(goal.value),
+        notes: sanitizeTextInput(notes.value),
       });
-      const url = buildWhatsAppUrl(waPhone, lastMessage);
-      fallbackLink.href = url;
-      fallback.hidden = false;
-      window.open(url, '_blank', 'noopener,noreferrer');
+
+      try {
+        const url = buildWhatsAppUrl(waPhone, lastMessage);
+        fallbackLink.href = url;
+        fallback.hidden = false;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } catch {
+        manualCopy.value = lastMessage;
+        manualCopy.hidden = false;
+        fallback.hidden = false;
+      }
     });
 
     copyButton.addEventListener('click', async () => {
@@ -212,7 +224,9 @@ const contactLink = 'underline underline-offset-4 hover:text-ink';
         if (message !== lastMessage) return;
         manualCopy.value = message;
         manualCopy.hidden = false;
+        manualCopy.focus();
         manualCopy.select();
+        manualCopy.setSelectionRange(0, manualCopy.value.length);
       }
     });
 

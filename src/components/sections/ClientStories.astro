@@ -1,6 +1,7 @@
 ---
 import { HOME_COPY } from '../../data/home';
 import type { Locale } from '../../data/navigation';
+import { WELLNESS_DISCLAIMER } from '../../data/site';
 
 interface Props {
   lang: Locale;
@@ -8,6 +9,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const copy = HOME_COPY[lang].stories;
+const disclaimerAria = lang === 'id' ? 'Penafian wellness non-medis' : 'Non-medical wellness disclaimer';
 ---
 
 <section id="client-stories" class="section-band bg-canvas" aria-labelledby="client-stories-title">
@@ -60,8 +62,12 @@ const copy = HOME_COPY[lang].stories;
       }
     </div>
 
-    <p class="mt-8 rounded-2xl border border-border bg-canvas-subtle px-5 py-4 text-xs leading-relaxed text-ink-muted">
-      {copy.disclaimer}
-    </p>
+    <aside
+      class="mt-8 rounded-2xl border border-border bg-accent-tint/55 px-5 py-4 sm:px-6 sm:py-5"
+      aria-label={disclaimerAria}
+    >
+      <p class="text-xs font-medium leading-relaxed text-ink">{copy.disclaimer}</p>
+      <p class="mt-1.5 text-xs leading-relaxed text-ink-muted">{WELLNESS_DISCLAIMER[lang]}</p>
+    </aside>
   </div>
 </section>

@@ -10,12 +10,12 @@ export function getLocalizedHomePath(locale: Locale, hash?: string): string {
 }
 
 export function getJournalIndexPath(locale: Locale): string {
-  return locale === 'id' ? '/id/healthy-aging' : '/healthy-aging';
+  return locale === 'id' ? '/id/healthy-aging/' : '/healthy-aging/';
 }
 
 export function getArticleDetailPath(locale: Locale, slug: string): string {
   const cleanSlug = slug.replace(/^\/+|\/+$/g, '');
-  return `${getJournalIndexPath(locale)}/${cleanSlug}`;
+  return `${getJournalIndexPath(locale)}${cleanSlug}/`;
 }
 
 export function resolveNavHref(path: string, hash?: string): string {
@@ -30,7 +30,15 @@ export function normalizePathname(pathname: string): string {
   if (!pathname || pathname === '/') {
     return '/';
   }
-  return pathname.endsWith('/') ? pathname : `${pathname}/`;
+  const withLeading = pathname.startsWith('/') ? pathname : `/${pathname}`;
+  return withLeading.endsWith('/') ? withLeading : `${withLeading}/`;
+}
+
+function normalizePathWithSuffix(path: string): string {
+  const match = path.match(/^([^?#]+)([?#].*)?$/);
+  const rawPath = match?.[1] ?? path;
+  const suffix = match?.[2] ?? '';
+  return `${normalizePathname(rawPath)}${suffix}`;
 }
 
 export function getSwitchLanguageHref(
@@ -40,7 +48,7 @@ export function getSwitchLanguageHref(
 ): string {
   const explicitTarget = alternatePaths?.[targetLocale];
   if (explicitTarget) {
-    return explicitTarget;
+    return normalizePathWithSuffix(explicitTarget);
   }
 
   const normalized = currentPathname.replace(/\/+$/, '') || '/';
@@ -61,23 +69,28 @@ export function buildHreflangUrls(
   alternatePaths?: Partial<Record<Locale, string>>
 ): {
   canonicalUrl: string;
-  enUrl: string;
-  idUrl: string;
-  xDefaultUrl: string;
+  enUrl?: string;
+  idUrl?: string;
+  xDefaultUrl?: string;
 } {
   const origin = siteUrl.replace(/\/+$/, '');
-  const enPath = alternatePaths?.en ?? canonicalPath;
-  const idPath = alternatePaths?.id ?? '/id/';
+  const formatUrl = (path: string): string => `${origin}${normalizePathname(path)}`;
+  const canonicalUrl = formatUrl(canonicalPath);
 
-  const formatUrl = (path: string): string => {
-    const leading = path.startsWith('/') ? path : `/${path}`;
-    return `${origin}${leading}`;
-  };
+  if (alternatePaths) {
+    const enUrl = alternatePaths.en ? formatUrl(alternatePaths.en) : undefined;
+    const idUrl = alternatePaths.id ? formatUrl(alternatePaths.id) : undefined;
+    return {
+      canonicalUrl,
+      enUrl,
+      idUrl,
+      xDefaultUrl: enUrl,
+    };
+  }
 
   return {
-    canonicalUrl: formatUrl(canonicalPath),
-    enUrl: formatUrl(enPath),
-    idUrl: formatUrl(idPath),
-    xDefaultUrl: formatUrl(enPath),
+    canonicalUrl,
+    enUrl: canonicalUrl,
+    xDefaultUrl: canonicalUrl,
   };
 }

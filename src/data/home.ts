@@ -137,7 +137,7 @@ export const HOME_COPY: Record<Locale, HomePageCopy> = {
       heading: 'Personalized Wellness Built for Women Navigating Midlife Changes',
       paragraphs: [
         'MY FAVORITE helps women aged 35 to 55 build sustainable health habits, support metabolic function, and feel confident as their bodies evolve.',
-        'Many women find that strict calorie cutting and exhausting workouts stop working in their late thirties and forties. We focus on long-term body composition, practical daily nutrition, and structured personal guidance so you can stay energetic, steady, and strong for years to come.',
+        'Many women find that strict calorie cutting and exhausting workouts stop working in their late thirties and forties. We focus on long-term body composition, practical daily nutrition, and structured personal guidance so you can stay strong and comfortable through every stage of midlife.',
       ],
       highlights: [
         { label: 'Core Audience', value: 'Women Aged 35 to 55' },
@@ -356,7 +356,8 @@ export const HOME_COPY: Record<Locale, HomePageCopy> = {
       notesLabel: 'Preferred Time or Note (Optional)',
       notesPlaceholder: 'Share preferred days/hours or any lifestyle focus you want to discuss',
       submitLabel: 'CONTINUE TO WHATSAPP CONSULTATION',
-      privacyNote: 'Your details are formatted locally in your browser and sent directly by you via WhatsApp.',
+      privacyNote:
+        'Your message is formatted locally in your browser and opened in WhatsApp via a pre-filled link. Please avoid entering sensitive medical records.',
       fallbackTitle: 'WhatsApp message ready',
       fallbackDescription:
         'If WhatsApp did not open automatically in a new tab, use the direct button below or copy the formatted message.',
@@ -601,7 +602,8 @@ export const HOME_COPY: Record<Locale, HomePageCopy> = {
       notesLabel: 'Preferensi Waktu atau Catatan (Opsional)',
       notesPlaceholder: 'Tulis hari/jam yang nyaman atau kebutuhan khusus yang ingin didiskusikan',
       submitLabel: 'LANJUT KE KONSULTASI WHATSAPP',
-      privacyNote: 'Data Anda hanya diformat di browser Anda dan dikirim langsung oleh Anda melalui WhatsApp.',
+      privacyNote:
+        'Pesan Anda diformat lokal di browser dan dibuka melalui tautan WhatsApp berisi teks siap kirim. Mohon hindari menuliskan data medis sensitif.',
       fallbackTitle: 'Pesan WhatsApp siap dikirim',
       fallbackDescription:
         'Jika tab WhatsApp tidak terbuka otomatis oleh browser, gunakan tombol langsung di bawah atau salin teks pesan.',

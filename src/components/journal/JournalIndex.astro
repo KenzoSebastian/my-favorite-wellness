@@ -89,7 +89,7 @@ const initialStatus = (articles.length === 1 ? ui.statusOne : ui.statusMany).rep
     </header>
 
     <div
-      class="mt-10 flex flex-wrap gap-2.5"
+      class="mt-10 hidden flex-wrap gap-2.5"
       role="group"
       aria-label={ui.filterAria}
       data-journal-filters
@@ -123,7 +123,12 @@ const initialStatus = (articles.length === 1 ? ui.statusOne : ui.statusMany).rep
       {
         articles.map((entry) => (
           <li data-article-item data-category={entry.data.category}>
-            <ArticleCard entry={entry} lang={lang} readMoreLabel={intro.readMoreLabel} />
+            <ArticleCard
+              entry={entry}
+              lang={lang}
+              readMoreLabel={intro.readMoreLabel}
+              headingLevel="h2"
+            />
           </li>
         ))
       }
@@ -166,6 +171,9 @@ const initialStatus = (articles.length === 1 ? ui.statusOne : ui.statusMany).rep
   function initJournalFilter(): void {
     const filterGroup = document.querySelector<HTMLElement>('[data-journal-filters]');
     if (!filterGroup) return;
+
+    filterGroup.classList.remove('hidden');
+    filterGroup.classList.add('flex');
 
     const buttons = Array.from(filterGroup.querySelectorAll<HTMLButtonElement>('[data-filter]'));
     const items = Array.from(document.querySelectorAll<HTMLElement>('[data-article-item]'));

@@ -19,10 +19,12 @@ interface Props {
   entry: ArticleEntry;
   lang: Locale;
   readMoreLabel?: string;
+  headingLevel?: 'h2' | 'h3';
 }
 
-const { entry, lang, readMoreLabel } = Astro.props;
+const { entry, lang, readMoreLabel, headingLevel = 'h3' } = Astro.props;
 const { data } = entry;
+const HeadingTag = headingLevel;
 
 const href = getArticleDetailPath(lang, getArticleSlug(entry));
 const categoryLabel = CATEGORY_LABELS[lang][data.category];
@@ -30,7 +32,7 @@ const resolvedReadMore = readMoreLabel ?? (lang === 'id' ? 'Baca Artikel' : 'Rea
 ---
 
 <article
-  class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-canvas transition-shadow duration-200 hover:shadow-md has-focus-visible:shadow-md has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent"
+  class="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-canvas transition-shadow duration-200 hover:shadow-md has-focus-visible:shadow-md has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent-accessible"
   data-category={data.category}
 >
   <div class="overflow-hidden bg-surface-mist">
@@ -57,14 +59,14 @@ const resolvedReadMore = readMoreLabel ?? (lang === 'id' ? 'Baca Artikel' : 'Rea
       <span>{data.readingTime}</span>
     </div>
 
-    <h3 class="mt-4 font-display text-2xl leading-snug font-semibold text-ink">
+    <HeadingTag class="mt-4 font-display text-2xl leading-snug font-semibold text-ink">
       <a
         href={href}
         class="after:absolute after:inset-0 focus-visible:outline-none"
       >
         {data.title}
       </a>
-    </h3>
+    </HeadingTag>
 
     <p class="mt-3 line-clamp-3 text-sm leading-relaxed text-ink-muted">{data.description}</p>
 

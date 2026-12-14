@@ -7,15 +7,23 @@ export interface ConsultationPayload {
   notes?: string;
 }
 
+const ZERO_WIDTH_RE = /[\u200B-\u200D\u2060\uFEFF]/g;
+const LONE_SURROGATE_RE =
+  /[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g;
+
+export function sanitizeTextInput(value: string): string {
+  return value.replace(ZERO_WIDTH_RE, '').replace(LONE_SURROGATE_RE, '').trim();
+}
+
 export function sanitizePhoneDigits(rawPhone: string): string {
   return rawPhone.replace(/\D/g, '');
 }
 
 export function buildConsultationMessage(locale: Locale, payload: ConsultationPayload): string {
-  const name = payload.name.trim();
-  const ageRange = payload.ageRange.trim();
-  const goal = payload.goal.trim();
-  const cleanNotes = payload.notes?.trim() ?? '';
+  const name = sanitizeTextInput(payload.name);
+  const ageRange = sanitizeTextInput(payload.ageRange);
+  const goal = sanitizeTextInput(payload.goal);
+  const cleanNotes = payload.notes ? sanitizeTextInput(payload.notes) : '';
 
   if (locale === 'id') {
     const lines = [
@@ -44,6 +52,7 @@ export function buildConsultationMessage(locale: Locale, payload: ConsultationPa
 
 export function buildWhatsAppUrl(phoneDigits: string, message: string): string {
   const digits = sanitizePhoneDigits(phoneDigits);
-  const encoded = encodeURIComponent(message);
+  const safeMessage = message.replace(LONE_SURROGATE_RE, '');
+  const encoded = encodeURIComponent(safeMessage);
   return `https://wa.me/${digits}?text=${encoded}`;
 }

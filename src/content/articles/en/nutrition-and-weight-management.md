@@ -16,9 +16,9 @@ Food advice online is loud and often contradictory. One source says avoid carboh
 
 This article returns to the basics. It offers general education on building meals that support steady energy, fullness, and a healthy weight over time. It is not medical advice, and anyone with a health condition should work with a qualified professional.
 
-## Start with the plate, not the rules
+## Building a flexible daily plate
 
-A balanced plate is a flexible tool that works across cuisines, from home cooked rice dishes to salads and soups. Use it as a rough guide, not a strict formula.
+A balanced plate is a flexible tool that works across cuisines, from home cooked rice dishes to salads and soups. Use it as a flexible visual guide you can adjust to appetite and schedule.
 
 ### The four building blocks
 

@@ -16,9 +16,9 @@ Saran soal makanan di internet ramai dan sering saling bertentangan. Satu sumber
 
 Artikel ini kembali ke dasar. Isinya edukasi umum tentang menyusun menu yang mendukung energi stabil, rasa kenyang, dan berat badan yang sehat dari waktu ke waktu. Isinya bukan saran medis, dan siapa pun yang memiliki kondisi kesehatan sebaiknya bekerja sama dengan tenaga profesional yang berkualifikasi.
 
-## Mulai dari piring, bukan dari aturan
+## Menyusun piring harian yang fleksibel
 
-Piring seimbang adalah alat yang fleksibel dan cocok untuk berbagai masakan, dari nasi rumahan hingga salad dan sup. Gunakan sebagai panduan kasar, bukan rumus ketat.
+Piring seimbang adalah alat yang fleksibel dan cocok untuk berbagai masakan, dari nasi rumahan hingga salad dan sup. Gunakan sebagai panduan visual yang fleksibel sesuai selera makan dan jadwal Anda.
 
 ### Empat komponen utama
 

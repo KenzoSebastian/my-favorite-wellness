@@ -47,10 +47,10 @@ export async function getFeaturedArticles(locale: Locale, limit = 3): Promise<Ar
   return pool.slice(0, limit);
 }
 
-export async function findTranslatedArticleUrl(
+export async function findTranslatedArticlePath(
   entry: ArticleEntry,
   targetLocale: Locale
-): Promise<string> {
+): Promise<string | null> {
   if (entry.data.locale === targetLocale) {
     return getArticleDetailPath(targetLocale, getArticleSlug(entry));
   }
@@ -64,7 +64,14 @@ export async function findTranslatedArticleUrl(
     return getArticleDetailPath(targetLocale, getArticleSlug(match));
   }
 
-  return getJournalIndexPath(targetLocale);
+  return null;
+}
+
+export async function findTranslatedArticleUrl(
+  entry: ArticleEntry,
+  targetLocale: Locale
+): Promise<string> {
+  return (await findTranslatedArticlePath(entry, targetLocale)) ?? getJournalIndexPath(targetLocale);
 }
 
 export function formatArticleDate(date: Date, locale: Locale): string {
@@ -72,6 +79,6 @@ export function formatArticleDate(date: Date, locale: Locale): string {
     year: 'numeric',
     month: 'long',
     day: 'numeric',
-    timeZone: 'UTC',
+    timeZone: 'Asia/Jakarta',
   }).format(date);
 }
