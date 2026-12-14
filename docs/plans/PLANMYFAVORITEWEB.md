@@ -1,6 +1,6 @@
 # PLANMYFAVORITEWEB — Implementasi Website Bilingual MY FAVORITE – AGE WELL TRANSFORMATION
 
-> **Status:** IMPLEMENTED — AWAITING APPROVAL
+> **Status:** COMPLETED ✅ (Disetujui Kenzo pada 2026-12-14 22:19 WIB)
 > **Goal:** Membangun website bilingual (`EN` `/` & `ID` `/id/`) yang utuh, cepat, aksesibel (WCAG 2.1 AA), patuh regulasi wellness non-medis, bebas penyebutan merek pihak ketiga, dan siap produksi untuk **MY FAVORITE – AGE WELL TRANSFORMATION** berdasarkan [docs/PRD.md](../PRD.md).
 > **Mode:** ORKESTRASI (dipilih Kenzo, 2026-12-14)
 > **Baseline Commit:** `a7b780fe14b956a4672bd9382ce740d484909cd8` (branch: `main`)
@@ -89,7 +89,7 @@ Persetujuan atas plan ini mencakup penunjukan dua reviewer independen lintas kel
 
 ---
 
-### [ ] Fase 0 — Fondasi Data, Kontrak, i18n, SEO, & Aset Visual
+### [x] Fase 0 — Fondasi Data, Kontrak, i18n, SEO, & Aset Visual
 > Delegasi: Lead + subagent native `image-generator` (aset gambar bebas merek)
 
 - [x] **Generasi 8 Aset Gambar Editorial Lokal (`src/assets/images/`):**
@@ -127,7 +127,7 @@ Persetujuan atas plan ini mencakup penunjukan dua reviewer independen lintas kel
 
 ---
 
-### [ ] Fase 1 — Shell Global (Navbar, Mobile Drawer, Footer)
+### [x] Fase 1 — Shell Global (Navbar, Mobile Drawer, Footer)
 > Delegasi: tidak (Lead)
 
 - [x] **Buat `src/components/layout/Navbar.astro`:**
@@ -147,7 +147,7 @@ Persetujuan atas plan ini mencakup penunjukan dua reviewer independen lintas kel
 
 ---
 
-### [ ] Fase 2 — Homepage Bagian Atas (Hero, About, Our Approach 4 Pilar)
+### [x] Fase 2 — Homepage Bagian Atas (Hero, About, Our Approach 4 Pilar)
 > Delegasi: worker (`codex/gpt-6.2-sol`, worktree terpisah, paralel di Gelombang 2)
 
 - [x] **Buat `src/components/sections/Hero.astro`:**
@@ -165,7 +165,7 @@ Persetujuan atas plan ini mencakup penunjukan dua reviewer independen lintas kel
 
 ---
 
-### [ ] Fase 3 — Homepage Bagian Inti & Konversi (Programs, Why, Founder, WhatsApp Form)
+### [x] Fase 3 — Homepage Bagian Inti & Konversi (Programs, Why, Founder, WhatsApp Form)
 > Delegasi: worker (`codex/gpt-6.3-astra`, worktree terpisah, paralel di Gelombang 2)
 
 - [x] **Buat `src/components/sections/Programs.astro`:**
@@ -192,7 +192,7 @@ Persetujuan atas plan ini mencakup penunjukan dua reviewer independen lintas kel
 
 ---
 
-### [ ] Fase 4 — Healthy Aging Journal (10 Artikel EN/ID + Indeks & Detail)
+### [x] Fase 4 — Healthy Aging Journal (10 Artikel EN/ID + Indeks & Detail)
 > Delegasi: worker (`claudeAgent/claude-sonnet-5-5`, worktree terpisah, paralel di Gelombang 2)
 
 - [x] **Tulis 5 Artikel SEO English (`src/content/articles/en/*.md`):**
@@ -225,7 +225,7 @@ Persetujuan atas plan ini mencakup penunjukan dua reviewer independen lintas kel
 
 ---
 
-### [ ] Fase 3B — Curated Editorial Client Stories (`ClientStories.astro`)
+### [x] Fase 3B — Curated Editorial Client Stories (`ClientStories.astro`)
 > Delegasi: tidak (Lead — tambahan sesuai permintaan Kenzo atas materi testimoni tersaring)
 
 - [x] **Perbarui `src/data/home.ts`:** Tambahkan tipe `ClientStory` dan data `stories` (3 profil wanita usia 46–51: Lilian, Inge, Evita) bebas merek, bebas watermark, bebas klaim medis/penyakit, serta bebas janji penurunan berat badan.
@@ -233,7 +233,7 @@ Persetujuan atas plan ini mencakup penunjukan dua reviewer independen lintas kel
 
 ---
 
-### [ ] Fase 5A — Integrasi Flagship Homepage EN (`/`) & ID (`/id/`)
+### [x] Fase 5A — Integrasi Flagship Homepage EN (`/`) & ID (`/id/`)
 > Delegasi: tidak (Lead — Gelombang 3)
 
 - [x] **Rakit `src/pages/index.astro` (English Default `/`):**
@@ -249,7 +249,7 @@ Persetujuan atas plan ini mencakup penunjukan dua reviewer independen lintas kel
 
 ---
 
-### [ ] Fase 5B — Review Silang Lintas Model, Audit Kualitas/Compliance, & Sinkronisasi Docs
+### [x] Fase 5B — Review Silang Lintas Model, Audit Kualitas/Compliance, & Sinkronisasi Docs
 > Delegasi: review silang (Lead + Reviewer 1 `claudeAgent/claude-opus-5-5` & Reviewer 2 `codex/gpt-6.2-sol` read-only)
 
 - [x] **Dispatch Review Silang Lintas Model (`git diff a7b780fe14b956a4672bd9382ce740d484909cd8..HEAD`):**
@@ -286,10 +286,10 @@ Persetujuan atas plan ini mencakup penunjukan dua reviewer independen lintas kel
 
 ## 5. Definition of Done (Global)
 
-- [ ] Seluruh Acceptance Criteria pada [docs/PRD.md](../PRD.md) §10.1 terpenuhi (0 merek pihak ketiga, 0 tampilan katalog/MLM, 0 klaim medis/janji angka berat badan, disclaimer EN & ID tampil).
-- [ ] Seluruh rute berfungsi penuh: `/`, `/id/`, `/healthy-aging`, `/id/healthy-aging`, serta 10 halaman detail artikel (5 EN + 5 ID) dengan switch bahasa `EN | ID` dua arah via `translationKey`.
-- [ ] Form konsultasi WhatsApp tervalidasi aksesibel, mendukung auto-fill dari CTA program, dan menyediakan fallback tautan manual + salin pesan.
-- [ ] Review silang lintas model selesai (maks 2 putaran) beserta perbaikan seluruh temuan `blocker`/`major` yang terkonfirmasi.
-- [ ] Seluruh worktree sementara Gelombang 2 sudah dibereskan (`git worktree list` hanya menampilkan working tree utama), setiap fase memiliki 1 commit lokal bersih tanpa push dan tanpa atribusi AI.
-- [ ] `bun run check` dan `bun run build` lulus (`0 errors`, `0 warnings`), compliance scan bersih (`ZERO_HITS`), serta `docs/DESIGN-SYSTEM.md`, `docs/PROJECT-STRUCTURE.md`, `.changelog/`, dan `laporan.md` sudah tersinkronisasi.
-- [ ] Checklist pengujian UI manual lengkap telah diserahkan kepada Kenzo.
+- [x] Seluruh Acceptance Criteria pada [docs/PRD.md](../PRD.md) §10.1 terpenuhi (0 merek pihak ketiga, 0 tampilan katalog/MLM, 0 klaim medis/janji angka berat badan, disclaimer EN & ID tampil).
+- [x] Seluruh rute berfungsi penuh: `/`, `/id/`, `/healthy-aging`, `/id/healthy-aging`, serta 10 halaman detail artikel (5 EN + 5 ID) dengan switch bahasa `EN | ID` dua arah via `translationKey`.
+- [x] Form konsultasi WhatsApp tervalidasi aksesibel, mendukung auto-fill dari CTA program, dan menyediakan fallback tautan manual + salin pesan.
+- [x] Review silang lintas model selesai (maks 2 putaran) beserta perbaikan seluruh temuan `blocker`/`major` yang terkonfirmasi.
+- [x] Seluruh worktree sementara Gelombang 2 sudah dibereskan (`git worktree list` hanya menampilkan working tree utama), setiap fase memiliki 1 commit lokal bersih tanpa push dan tanpa atribusi AI.
+- [x] `bun run check` dan `bun run build` lulus (`0 errors`, `0 warnings`), compliance scan bersih (`ZERO_HITS`), serta `docs/DESIGN-SYSTEM.md`, `docs/PROJECT-STRUCTURE.md`, `.changelog/`, dan `laporan.md` sudah tersinkronisasi.
+- [x] Checklist pengujian UI manual lengkap telah diserahkan kepada Kenzo.

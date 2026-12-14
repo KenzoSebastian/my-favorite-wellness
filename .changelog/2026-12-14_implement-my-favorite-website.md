@@ -43,5 +43,12 @@ Sebelum deploy produksi ke internet, placeholder berikut sengaja dipertahankan s
 2. Nomor WhatsApp & email resmi di `src/data/site.ts` (`6281200000000` & `hello@myfavoritewellness.example`).
 3. Nama asli, kredensial faktual, cerita singkat, kutipan, dan foto pemotretan resmi Founder di `src/data/site.ts` & `src/assets/images/founder-portrait.jpg`.
 
+- **2026-12-14 22:13 WIB — Revisi Pra-Approval (Disetujui Kenzo pada 2026-12-14 22:19 WIB):**
+  - Menghapus tautan `Home` / `Beranda` dari menu desktop & drawer mobile di `src/components/layout/Navbar.astro` (tautan logo brand ke beranda & Footer tetap utuh).
+  - Menambahkan 3 foto testimoni klien nyata hasil crop bersih bebas merek/watermark (`src/assets/images/testimonial-lilian.jpg`, `testimonial-inge.jpg`, `testimonial-deta.jpg`) ke `src/components/sections/ClientStories.astro` & `src/data/home.ts`, serta menyelaraskan `docs/PROJECT-STRUCTURE.md`.
+  - **2026-12-14 22:17 WIB — Perbaikan Transisi Drawer Mobile:** Menghaluskan animasi buka/tutup drawer & fade backdrop pada `src/components/layout/Navbar.astro` (`requestAnimationFrame` + timer `210ms` sebelum `invisible`), memakai `{ preventScroll: true }` pada `focus()`, dan mengkompensasi lebar scrollbar agar layar tidak lompat saat drawer ditutup.
+  - **2026-12-14 22:19 WIB — Approval & Sinkronisasi Akhir:** Menandai `PLANMYFAVORITEWEB.md` dan `laporan.md` ke `COMPLETED ✅`, serta memperbarui `README.md` agar mencerminkan implementasi website yang sudah selesai.
+  - Verifikasi ulang setelah revisi: `bun run check` (`PASS`, 31 file, 0 errors), `bun run build` (`PASS`, 14 halaman, 57 optimasi gambar), `tw-audit.mjs` (`PASS`, `{ nonCanon: 0, conflicts: 0 }`), `dist-verify.mjs` (`PASS`, `2,917 bytes` JS gzipped), serta compliance & em-dash scan (`PASS`, `ZERO_HITS`).
+
 ## Status
-`IMPLEMENTED — AWAITING APPROVAL`
+`COMPLETED ✅ (Disetujui Kenzo pada 2026-12-14 22:19 WIB)`

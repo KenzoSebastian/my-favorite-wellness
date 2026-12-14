@@ -25,7 +25,9 @@ export interface WhyReason {
 }
 
 export interface ClientStory {
-  initials: string;
+  imageKey: 'lilian' | 'inge' | 'deta';
+  imageAlt: string;
+  photoBadge: string;
   name: string;
   ageLabel: string;
   role: string;
@@ -275,15 +277,17 @@ export const HOME_COPY: Record<Locale, HomePageCopy> = {
         },
       ],
     },
-    // [CLIENT INPUT]: Optional clean studio portraits or brand-free testimonial videos can be added per story.
     stories: {
-      eyebrow: 'CLIENT EXPERIENCES',
-      heading: 'How Consistent Habits Support Midlife Vitality',
+      eyebrow: 'CLIENT TESTIMONIALS',
+      heading: 'Real Wellness & Healthy Aging Transformations',
       intro:
-        'Real stories from women navigating their forties and fifties with steady nutrition, better morning energy, and sustainable daily routines.',
+        'Real experiences from women navigating their thirties, forties, and fifties with steady nutrition, better morning energy, and sustainable daily routines.',
       items: [
         {
-          initials: 'LL',
+          imageKey: 'lilian',
+          photoBadge: '2014–2022 Journey',
+          imageAlt:
+            'Chronological portrait sequence of Lilian from 2014 to 2022 highlighting poised healthy aging',
           name: 'Lilian',
           ageLabel: '50 years',
           role: 'Speaker & Wellness Client',
@@ -293,7 +297,10 @@ export const HOME_COPY: Record<Locale, HomePageCopy> = {
           lifestyleHighlight: 'Focus: Long-term daily energy and confident appearance',
         },
         {
-          initials: 'IN',
+          imageKey: 'inge',
+          photoBadge: 'Before & After Progress',
+          imageAlt:
+            'Before and after wellness progress portraits of Inge showing upper-body posture and composition changes',
           name: 'Inge',
           ageLabel: '46 years',
           role: 'Corporate Professional',
@@ -303,14 +310,17 @@ export const HOME_COPY: Record<Locale, HomePageCopy> = {
           lifestyleHighlight: 'Focus: Morning freshness and balanced body composition',
         },
         {
-          initials: 'EV',
-          name: 'Evita',
-          ageLabel: '51 years',
-          role: 'Wellness Program Client',
-          focusTag: 'Body Composition & Comfort',
+          imageKey: 'deta',
+          photoBadge: 'Before & After Progress',
+          imageAlt:
+            'Before and after wellness progress photos of Deta in neutral long-sleeve activewear',
+          name: 'Deta',
+          ageLabel: '30 years',
+          role: 'Make Up Artist',
+          focusTag: 'Body Composition & Stamina',
           quote:
-            'Having personalized guidance made nutrition easier to follow every day, leaving my body feeling lighter and more comfortable in motion.',
-          lifestyleHighlight: 'Focus: Comfortable everyday movement and sustainable fit',
+            'Building consistent daily nutrition habits helped me improve stamina, move more comfortably, and feel genuinely confident again.',
+          lifestyleHighlight: 'Focus: Steady daily stamina and comfortable body composition',
         },
       ],
       disclaimer:
@@ -521,15 +531,17 @@ export const HOME_COPY: Record<Locale, HomePageCopy> = {
         },
       ],
     },
-    // [CLIENT INPUT]: Foto studio bersih atau video testimoni bebas merek opsional dapat ditambahkan per cerita klien.
     stories: {
-      eyebrow: 'PENGALAMAN KLIEN',
-      heading: 'Konsistensi Kebiasaan Sehat di Usia 40 hingga 50-an',
+      eyebrow: 'TESTIMONI KLIEN',
+      heading: 'Transformasi Nyata Gaya Hidup Sehat & Healthy Aging',
       intro:
-        'Kisah pilihan wanita aktif yang merasakan energi pagi lebih stabil, tidur lebih berkualitas, dan tubuh lebih nyaman dalam rutinitas harian.',
+        'Kisah pilihan wanita aktif usia 30 hingga 50-an yang membangun energi harian lebih stabil, pemulihan lebih baik, dan rutinitas sehat yang nyaman dijalankan.',
       items: [
         {
-          initials: 'LL',
+          imageKey: 'lilian',
+          photoBadge: 'Perjalanan 2014–2022',
+          imageAlt:
+            'Rangkaian foto potret Lilian dari tahun 2014 hingga 2022 yang menampilkan healthy aging secara konsisten',
           name: 'Lilian',
           ageLabel: '50 tahun',
           role: 'Pembicara & Klien Wellness',
@@ -539,7 +551,10 @@ export const HOME_COPY: Record<Locale, HomePageCopy> = {
           lifestyleHighlight: 'Fokus: Vitalitas jangka panjang dan penampilan segar',
         },
         {
-          initials: 'IN',
+          imageKey: 'inge',
+          photoBadge: 'Progres Sebelum & Sesudah',
+          imageAlt:
+            'Foto progres sebelum dan sesudah program wellness Inge yang menunjukkan perubahan komposisi tubuh bagian atas',
           name: 'Inge',
           ageLabel: '46 tahun',
           role: 'Karyawan Swasta',
@@ -549,14 +564,17 @@ export const HOME_COPY: Record<Locale, HomePageCopy> = {
           lifestyleHighlight: 'Fokus: Kesegaran pagi dan komposisi tubuh seimbang',
         },
         {
-          initials: 'EV',
-          name: 'Evita',
-          ageLabel: '51 tahun',
-          role: 'Klien Program Wellness',
-          focusTag: 'Kenyamanan Gerak & Tubuh',
+          imageKey: 'deta',
+          photoBadge: 'Progres Sebelum & Sesudah',
+          imageAlt:
+            'Foto progres sebelum dan sesudah program wellness Deta mengenakan pakaian olahraga lengan panjang netral',
+          name: 'Deta',
+          ageLabel: '30 tahun',
+          role: 'Make Up Artist',
+          focusTag: 'Komposisi Tubuh & Stamina',
           quote:
-            'Pendampingan personal membuat kebiasaan nutrisi terasa realistis dijalani setiap hari, sehingga tubuh terasa lebih ringan saat bergerak.',
-          lifestyleHighlight: 'Fokus: Kenyamanan beraktivitas dan ukuran tubuh lebih fit',
+            'Membangun kebiasaan nutrisi harian yang konsisten membuat stamina meningkat, tubuh terasa lebih nyaman, dan rasa percaya diri kembali tumbuh.',
+          lifestyleHighlight: 'Fokus: Peningkatan stamina harian dan kenyamanan komposisi tubuh',
         },
       ],
       disclaimer:

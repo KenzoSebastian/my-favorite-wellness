@@ -4,7 +4,7 @@ Bilingual (`EN` `/` and `ID` `/id/`) wellness and healthy aging website for **MY
 
 ## Current Status
 
-Project bootstrap and AI workspace foundation are complete. Full flagship sections, founder profile integration, zero-backend WhatsApp consultation flow, and bilingual **Healthy Aging Journal** articles will be implemented in upcoming phases per [docs/PRD.md](./docs/PRD.md).
+Full bilingual implementation is complete (`14` static pages across EN & ID routes, flagship homepage sections, curated visual client testimonials, zero-backend WhatsApp consultation flow, and 10 Healthy Aging Journal articles). Before public production launch, update the `[CLIENT INPUT]` placeholders (production domain, WhatsApp/email contact, and official Founder details) in [src/data/site.ts](./src/data/site.ts), [astro.config.mjs](./astro.config.mjs), and [public/robots.txt](./public/robots.txt).
 
 ## Tech Stack
 
@@ -17,10 +17,10 @@ Project bootstrap and AI workspace foundation are complete. Full flagship sectio
 
 ## Key Capabilities (Architecture)
 
-- **Bilingual i18n Routing:** English default at `/` and Bahasa Indonesia at `/id/` using Astro `prefixDefaultLocale: false`.
-- **Design System Tokens:** Cool Matte Slate Grey (`#7A8086`), Signature Mint-Teal (`#2EBFA5`), Crisp White (`#FFFFFF`), and Deep Charcoal (`#1E2428`) defined in [src/styles/global.css](./src/styles/global.css).
-- **Static-First, Zero-JS by Default:** Minimal client JavaScript planned strictly for mobile navigation, article category filtering, and client-side WhatsApp message pre-fill.
-- **Planned Content & Consultation Flow:** Astro Content Collections (Markdown) for bilingual healthy aging articles paired with a zero-backend consultation form forwarding to WhatsApp.
+- **Bilingual i18n Routing:** English default at `/`, `/healthy-aging/`, `/healthy-aging/[slug]/` and Bahasa Indonesia at `/id/`, `/id/healthy-aging/`, `/id/healthy-aging/[slug]/` using Astro `prefixDefaultLocale: false` and `translationKey` article pairing.
+- **Design System Tokens:** Cool Matte Slate Grey (`#7A8086`), Signature Mint-Teal (`#2EBFA5` / `#186F60` high-contrast interactive teal), Crisp White (`#FFFFFF`), and Deep Charcoal (`#1E2428`) defined in [src/styles/global.css](./src/styles/global.css).
+- **Static-First Minimal Client JS:** Lightweight vanilla TypeScript modules (`~2.9 KB` gzipped total) strictly scoped to the accessible mobile navigation drawer, journal category chip filtering, and client-side WhatsApp consultation form pre-fill with manual link & clipboard fallback.
+- **Content & Editorial Compliance:** Astro 5 Content Layer (`src/content.config.ts`) managing 5 EN + 5 ID healthy aging Markdown articles with Zod-validated cover images (`astro:assets`), structured JSON-LD (`Organization`, `Article`, `BreadcrumbList`), zero third-party brand mentions, and mandatory non-medical wellness disclaimers.
 
 ## Getting Started (Bun)
 
@@ -49,7 +49,7 @@ bun install
 ├── .changelog/           # Task-level change logs
 ├── docs/                 # PRD, design system, directory map, and plans
 ├── public/               # Static assets (favicon.svg, robots.txt)
-├── src/                  # Astro layouts, bilingual pages, and global CSS
+├── src/                  # Astro layouts, sections, journal modules, Content Layer articles, & assets
 ├── AGENTS.md             # Project rule & documentation index
 ├── astro.config.mjs      # Astro 5, i18n, sitemap, and Tailwind Vite config
 ├── bun.lock              # Locked Bun dependency graph

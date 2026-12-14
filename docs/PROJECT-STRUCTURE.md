@@ -40,7 +40,10 @@ website ii/
 │   │       ├── article-muscle-mass.jpg       # Cover artikel Massa Otot
 │   │       ├── article-nutrition.jpg         # Cover artikel Nutrisi & Piring Seimbang
 │   │       ├── founder-portrait.jpg          # Portrait editorial Founder (3:4, placeholder visual)
-│   │       └── hero-wellness.jpg             # Visual utama Hero Section
+│   │       ├── hero-wellness.jpg             # Visual utama Hero Section
+│   │       ├── testimonial-deta.jpg          # Foto testimoni Deta ter-crop bebas merek/watermark
+│   │       ├── testimonial-inge.jpg          # Foto testimoni Inge ter-crop bebas merek/watermark
+│   │       └── testimonial-lilian.jpg        # Foto testimoni perjalanan Lilian (2014–2022) bebas merek/watermark
 │   ├── components/
 │   │   ├── journal/
 │   │   │   ├── ArticleCard.astro             # Kartu artikel stretched-link aksesibel (headingLevel dinamis)
@@ -53,7 +56,7 @@ website ii/
 │   │   └── sections/
 │   │       ├── About.astro                   # Seksi About MY FAVORITE & 3 kartu ringkasan
 │   │       ├── Approach.astro                # Seksi 4 Pilar Pendekatan bernomor
-│   │       ├── ClientStories.astro           # Seksi 3 profil cerita klien tersaring + disclaimer wellness
+│   │       ├── ClientStories.astro           # Seksi 3 profil testimoni klien beserta foto tersaring + disclaimer wellness
 │   │       ├── ConsultationForm.astro        # Form konsultasi WhatsApp tervalidasi + fallback & clipboard
 │   │       ├── Founder.astro                 # Seksi profil, filosofi, & kutipan Founder
 │   │       ├── Hero.astro                    # Seksi Hero EN/ID above-the-fold dengan CTA ganda

@@ -11,7 +11,8 @@ interface Props {
 }
 
 const { lang, currentPath, alternatePaths } = Astro.props;
-const navItems = NAV_ITEMS[lang];
+const homeItem = NAV_ITEMS[lang].find((item) => item.id === 'home');
+const navItems = NAV_ITEMS[lang].filter((item) => item.id !== 'home');
 const ui = NAV_UI[lang];
 
 const homeHref = getLocalizedHomePath(lang);
@@ -28,7 +29,7 @@ const isJournalRoute =
     <a
       href={homeHref}
       class="group flex min-h-11 shrink-0 flex-col justify-center rounded-md pr-2"
-      aria-label={`${BRAND.fullName} - ${navItems[0]?.label ?? 'Home'}`}
+      aria-label={`${BRAND.fullName} - ${homeItem?.label ?? 'Home'}`}
     >
       <span class="font-display text-xl leading-none font-semibold tracking-[0.06em] text-ink transition-colors group-hover:text-accent-accessible">
         {BRAND.shortName}
@@ -146,13 +147,13 @@ const isJournalRoute =
 
 <div
   id="mobile-nav-backdrop"
-  class="fixed inset-0 z-40 hidden bg-ink/40 backdrop-blur-xs lg:hidden"
+  class="fixed inset-0 z-40 pointer-events-none invisible bg-ink/40 opacity-0 backdrop-blur-xs transition-opacity duration-200 ease-out lg:hidden"
   aria-hidden="true"
 ></div>
 
 <aside
   id="mobile-nav-drawer"
-  class="fixed top-0 right-0 z-50 invisible flex h-dvh w-[min(22rem,100vw)] translate-x-full flex-col justify-between border-l border-border bg-canvas p-6 shadow-xl transition-transform duration-200 lg:hidden"
+  class="fixed top-0 right-0 z-50 invisible flex h-dvh w-[min(22rem,100vw)] translate-x-full flex-col justify-between border-l border-border bg-canvas p-6 shadow-xl transition-transform duration-200 ease-out lg:hidden"
   role="dialog"
   aria-modal="true"
   aria-label={ui.mobileDrawerAria}
@@ -248,16 +249,36 @@ const isJournalRoute =
   const navLinks = document.querySelectorAll('[data-mobile-nav-link]');
 
   if (toggleBtn && closeBtn && drawer && backdrop) {
+    const headerEl = document.getElementById('site-header');
     const openLabel = toggleBtn.dataset.openLabel ?? 'Open navigation menu';
     const closeLabel = toggleBtn.dataset.closeLabel ?? 'Close navigation menu';
     const desktopQuery = window.matchMedia('(min-width: 1024px)');
+    const prefersReducedMotion = () =>
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const backgroundTargets = [
       document.querySelector('[data-skip-link]'),
-      document.getElementById('site-header'),
+      headerEl,
       document.getElementById('main-content'),
       document.getElementById('site-footer'),
     ].filter((el): el is HTMLElement => el instanceof HTMLElement);
     let isOpen = false;
+    let hideTimer: number | undefined;
+    let openRaf: number | undefined;
+
+    const lockBodyScroll = (lock: boolean) => {
+      if (lock) {
+        const gap = window.innerWidth - document.documentElement.clientWidth;
+        if (gap > 0) {
+          document.body.style.paddingRight = `${gap}px`;
+          if (headerEl) headerEl.style.paddingRight = `${gap}px`;
+        }
+        document.body.classList.add('overflow-hidden');
+      } else {
+        document.body.classList.remove('overflow-hidden');
+        document.body.style.paddingRight = '';
+        if (headerEl) headerEl.style.paddingRight = '';
+      }
+    };
 
     const getFocusableInDrawer = () =>
       Array.from(
@@ -266,24 +287,67 @@ const isJournalRoute =
         )
       ).filter((el) => el.offsetParent !== null);
 
-    const setDrawerState = (open: boolean, returnFocus = false) => {
+    const setDrawerState = (open: boolean, returnFocus = false, immediate = false) => {
+      window.clearTimeout(hideTimer);
+      if (openRaf !== undefined) {
+        window.cancelAnimationFrame(openRaf);
+        openRaf = undefined;
+      }
+
       isOpen = open;
       toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
       toggleBtn.setAttribute('aria-label', open ? closeLabel : openLabel);
       drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
       drawer.inert = !open;
-      drawer.classList.toggle('invisible', !open);
-      drawer.classList.toggle('translate-x-full', !open);
-      backdrop.classList.toggle('hidden', !open);
-      document.body.classList.toggle('overflow-hidden', open);
       backgroundTargets.forEach((el) => {
         el.inert = open;
       });
 
       if (open) {
-        closeBtn.focus();
-      } else if (returnFocus) {
-        toggleBtn.focus();
+        lockBodyScroll(true);
+        drawer.classList.remove('invisible');
+        backdrop.classList.remove('invisible', 'pointer-events-none');
+
+        const reveal = () => {
+          drawer.classList.remove('translate-x-full');
+          backdrop.classList.remove('opacity-0');
+          backdrop.classList.add('opacity-100');
+          closeBtn.focus({ preventScroll: true });
+        };
+
+        if (prefersReducedMotion()) {
+          reveal();
+        } else {
+          openRaf = window.requestAnimationFrame(() => {
+            openRaf = undefined;
+            reveal();
+          });
+        }
+        return;
+      }
+
+      drawer.classList.add('translate-x-full');
+      backdrop.classList.remove('opacity-100');
+      backdrop.classList.add('opacity-0', 'pointer-events-none');
+
+      const finishVisibility = () => {
+        drawer.classList.add('invisible');
+        backdrop.classList.add('invisible');
+        lockBodyScroll(false);
+      };
+
+      if (immediate) {
+        lockBodyScroll(false);
+      }
+
+      if ((immediate && desktopQuery.matches) || prefersReducedMotion()) {
+        finishVisibility();
+      } else {
+        hideTimer = window.setTimeout(finishVisibility, 210);
+      }
+
+      if (returnFocus) {
+        toggleBtn.focus({ preventScroll: true });
       }
     };
 
@@ -292,12 +356,12 @@ const isJournalRoute =
     backdrop.addEventListener('click', () => setDrawerState(false, true));
 
     navLinks.forEach((link) => {
-      link.addEventListener('click', () => setDrawerState(false, false));
+      link.addEventListener('click', () => setDrawerState(false, false, true));
     });
 
     desktopQuery.addEventListener('change', (event) => {
       if (event.matches && isOpen) {
-        setDrawerState(false, false);
+        setDrawerState(false, false, true);
       }
     });
 
@@ -319,10 +383,10 @@ const isJournalRoute =
 
         if (event.shiftKey && (active === first || !drawer.contains(active))) {
           event.preventDefault();
-          last.focus();
+          last.focus({ preventScroll: true });
         } else if (!event.shiftKey && (active === last || !drawer.contains(active))) {
           event.preventDefault();
-          first.focus();
+          first.focus({ preventScroll: true });
         }
       }
     });
