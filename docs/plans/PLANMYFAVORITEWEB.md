@@ -22,7 +22,7 @@
 ### Catatan Teknis Kritis Astro 5 Content Layer
 1. **Konfigurasi Koleksi (`src/content.config.ts`):** Astro 5 menempatkan konfigurasi koleksi di `src/content.config.ts` menggunakan `glob({ pattern: '**/*.md', base: './src/content/articles' })` dari `astro/loaders`.
 2. **Slug Routing (`entry.id` vs `entry.slug`):** Pada `glob` loader Astro 5, properti `entry.slug` tidak digunakan; `entry.id` bernilai misalnya `en/fat-loss-for-women-over-35`. Helper `getArticleSlug(entry)` di `src/lib/articles.ts` mengekstrak segmen terakhir setelah `/` secara deterministik.
-3. **Relasi `image()` Zod Schema:** Di file Markdown `src/content/articles/{en,id}/*.md`, field `coverImage` harus memakai path relatif menuju `src/assets/images/` (yaitu `../../../assets/images/<nama-file>.png`) agar `astro:assets` dapat memvalidasi dan mengoptimasi gambar saat build.
+3. **Relasi `image()` Zod Schema:** Di file Markdown `src/content/articles/{en,id}/*.md`, field `coverImage` harus memakai path relatif menuju `src/assets/images/` (yaitu `../../../assets/images/<nama-file>.jpg`) agar `astro:assets` dapat memvalidasi dan mengoptimasi gambar saat build.
 
 ---
 
@@ -92,38 +92,38 @@ Persetujuan atas plan ini mencakup penunjukan dua reviewer independen lintas kel
 ### [ ] Fase 0 — Fondasi Data, Kontrak, i18n, SEO, & Aset Visual
 > Delegasi: Lead + subagent native `image-generator` (aset gambar bebas merek)
 
-- [ ] **Generasi 8 Aset Gambar Editorial Lokal (`src/assets/images/`):**
-  - [ ] Buat `src/assets/images/hero-wellness.png` (lifestyle wanita 40-an aktif di pagi hari dengan pencahayaan crisp daylight dan nuansa slate/mint lembut).
-  - [ ] Buat `src/assets/images/about-lifestyle.png` (sesi konsultasi wellness profesional yang hangat di ruang minimalis bernuansa putih & abu-abu).
-  - [ ] Buat `src/assets/images/founder-portrait.png` (portrait editorial wanita profesional rasio `4:5` mengenakan blazer slate dengan ekspresi tenang dan percaya diri).
-  - [ ] Buat 5 cover artikel bebas label merek: `article-fat-loss.png`, `article-metabolic.png` (ritual hidrasi gelas kaca netral), `article-healthy-aging.png`, `article-nutrition.png` (piring makanan utuh seimbang di stoneware matte slate), dan `article-muscle-mass.png`.
-  - [ ] Verifikasi visual bahwa 0 gambar menampilkan kemasan bermerek, logo pihak ketiga, atau teks promosi.
-- [ ] **Buat Kontrak Data Terpusat (`src/data/`):**
-  - [ ] Buat `src/data/site.ts` memuat:
+- [x] **Generasi 8 Aset Gambar Editorial Lokal (`src/assets/images/`):**
+  - [x] Buat `src/assets/images/hero-wellness.jpg` (lifestyle wanita 40-an aktif di pagi hari dengan pencahayaan crisp daylight dan nuansa slate/mint lembut).
+  - [x] Buat `src/assets/images/about-lifestyle.jpg` (sesi konsultasi wellness profesional yang hangat di ruang minimalis bernuansa putih & abu-abu).
+  - [x] Buat `src/assets/images/founder-portrait.jpg` (portrait editorial wanita profesional rasio `3:4` mengenakan blazer slate dengan ekspresi tenang dan percaya diri).
+  - [x] Buat 5 cover artikel bebas label merek: `article-fat-loss.jpg`, `article-metabolic.jpg` (ritual hidrasi gelas kaca netral), `article-healthy-aging.jpg`, `article-nutrition.jpg` (piring makanan utuh seimbang di stoneware matte slate), dan `article-muscle-mass.jpg`.
+  - [x] Verifikasi visual bahwa 0 gambar menampilkan kemasan bermerek, logo pihak ketiga, atau teks promosi.
+- [x] **Buat Kontrak Data Terpusat (`src/data/`):**
+  - [x] Buat `src/data/site.ts` memuat:
     - Konstanta brand (`MY FAVORITE`, `AGE WELL TRANSFORMATION`), `siteConfig` (`whatsappNumber: '6281200000000'`, `displayPhone`, `email: 'hello@myfavoritewellness.example'`, `instagramUrl`, `consultationHours`, `[CLIENT INPUT]` tag jelas).
     - Data Founder bilingual (`name`, `credentials`, `shortStory`, `philosophy`, `originReason`, `quote`, masing-masing dengan placeholder terstruktur `[CLIENT INPUT]`).
     - Draft teks resmi `disclaimer` (EN & ID) dan `copyright` dari `docs/PRD.md` §2.4 & §6J.
-  - [ ] Buat `src/data/navigation.ts` berisi:
+  - [x] Buat `src/data/navigation.ts` berisi:
     - Tipe `Locale = 'en' | 'id'`.
     - 6 item menu Navbar + target anchor/rute (`Home`, `About Us`, `Our Approach`, `Wellness Programs`, `Healthy Aging`, `Contact` beserta padanan ID).
     - Label tombol CTA Navbar, label Language Switcher (`EN | ID`), label skip-to-content, dan struktur kolom Footer.
-  - [ ] Buat `src/data/home.ts` berisi seluruh blueprint copywriting terstruktur (`Hero`, `About`, `Our Approach` 4 pilar, `Wellness Programs` 3 program lengkap dengan `goalValue` untuk auto-fill dropdown, `Why MY FAVORITE` 5 keunggulan, preview `Healthy Aging Journal`, serta label/opsi `ConsultationForm` EN & ID bebas AI tells dan bebas em-dash).
-- [ ] **Buat Pure Utility Helpers (`src/lib/`):**
-  - [ ] Buat `src/lib/i18n.ts`: helper `getLocalizedHomePath(locale, hash?)`, `getJournalIndexPath(locale)`, `getArticleDetailPath(locale, slug)`, `getSwitchLanguageHref(currentPath, targetLocale, alternatePath?)`, dan `getHreflangLinks(...)`.
-  - [ ] Buat `src/lib/whatsapp.ts`: interface `ConsultationPayload`, fungsi `buildConsultationMessage(locale, payload)`, dan `buildWhatsAppUrl(phoneDigits, message)` menggunakan `encodeURIComponent` agar aman untuk karakter khusus & multi-baris.
-  - [ ] Buat `src/lib/seo.ts`: generator JSON-LD terstruktur `buildOrganizationJsonLd(siteUrl, locale)`, `buildArticleJsonLd(...)`, dan `buildBreadcrumbJsonLd(...)` (hanya tipe `Organization`/`ProfessionalService`, `Article`, `BreadcrumbList` — tanpa `Product` schema).
-  - [ ] Buat `src/lib/articles.ts`: helper `getPublishedArticles(locale)`, `getArticleSlug(entry)` untuk Astro 5 `glob` loader, `findTranslatedArticleUrl(entry, targetLocale)` berbasis `translationKey` (fallback ke index blog locale tujuan bila padanan tidak ada), dan mapping kategori EN/ID (`fat-loss`, `metabolic-health`, `healthy-aging`, `nutrition`, `muscle-mass`).
-- [ ] **Konfigurasi Astro 5 Content Collections (`src/content.config.ts`):**
-  - [ ] Definisikan koleksi `articles` menggunakan `glob({ pattern: '**/*.md', base: './src/content/articles' })` dan skema Zod sesuai `docs/PRD.md` §7.1 (`title`, `description` max 165, `locale`, `translationKey`, `category`, `publishedAt`, `updatedAt`, `readingTime`, `coverImage: image()`, `coverAlt`, `featured`, `draft`).
-- [ ] **Perbarui Styling & Typography Scale (`src/styles/global.css`):**
-  - [ ] Pertahankan seluruh token warna di `@theme` dan tambahkan skala spacing editorial, ukuran body minimum `1rem`–`1.125rem` (`16px`–`18px`) dengan `line-height: 1.65`, kelas utilitas `.container-editorial`, `.section-band`, `.btn-primary` (kontras WCAG AA di atas `#2EBFA5` memakai `#102A26` atau `#1D7E6D` dengan putih), dan `.btn-secondary`.
-- [ ] **Upgrade `src/layouts/BaseLayout.astro`:**
-  - [ ] Tambahkan props lengkap: `lang`, `title`, `description`, `canonicalPath`, `alternatePaths?: { en: string; id: string }`, `ogImage?: string`, `ogType?: 'website' | 'article'`, `jsonLd?: Record<string, unknown>[]`.
-  - [ ] Render `<link rel="canonical">`, `<link rel="alternate" hreflang="en">`, `<link rel="alternate" hreflang="id">`, `<link rel="alternate" hreflang="x-default">`, OpenGraph, Twitter tags, dan `<script type="application/ld+json">` aman via `JSON.stringify`.
-  - [ ] Tambahkan tautan aksesibel *Skip to main content* (`sr-only focus:not-sr-only`) dan wrapper landmark `<slot name="header" />`, `<main id="main-content" class="min-h-[100dvh] w-full max-w-full overflow-x-hidden">`, `<slot name="footer" />`.
-- [ ] **Verifikasi & Commit F0:**
-  - [ ] Pastikan `bun run check` (`astro check`) → `PASS` (0 errors) dan `bun run build` → `PASS`.
-  - [ ] Commit lokal per fase oleh Lead (`git add -- <file F0> docs/plans/PLANMYFAVORITEWEB.md && git commit -m "feat(core): add bilingual data contracts, SEO helpers, Content Layer schema, and editorial assets"`).
+  - [x] Buat `src/data/home.ts` berisi seluruh blueprint copywriting terstruktur (`Hero`, `About`, `Our Approach` 4 pilar, `Wellness Programs` 3 program lengkap dengan `goalValue` untuk auto-fill dropdown, `Why MY FAVORITE` 5 keunggulan, preview `Healthy Aging Journal`, serta label/opsi `ConsultationForm` EN & ID bebas AI tells dan bebas em-dash).
+- [x] **Buat Pure Utility Helpers (`src/lib/`):**
+  - [x] Buat `src/lib/i18n.ts`: helper `getLocalizedHomePath(locale, hash?)`, `getJournalIndexPath(locale)`, `getArticleDetailPath(locale, slug)`, `getSwitchLanguageHref(currentPath, targetLocale, alternatePath?)`, dan `getHreflangLinks(...)`.
+  - [x] Buat `src/lib/whatsapp.ts`: interface `ConsultationPayload`, fungsi `buildConsultationMessage(locale, payload)`, dan `buildWhatsAppUrl(phoneDigits, message)` menggunakan `encodeURIComponent` agar aman untuk karakter khusus & multi-baris.
+  - [x] Buat `src/lib/seo.ts`: generator JSON-LD terstruktur `buildOrganizationJsonLd(siteUrl, locale)`, `buildArticleJsonLd(...)`, dan `buildBreadcrumbJsonLd(...)` (hanya tipe `Organization`/`ProfessionalService`, `Article`, `BreadcrumbList` — tanpa `Product` schema).
+  - [x] Buat `src/lib/articles.ts`: helper `getPublishedArticles(locale)`, `getArticleSlug(entry)` untuk Astro 5 `glob` loader, `findTranslatedArticleUrl(entry, targetLocale)` berbasis `translationKey` (fallback ke index blog locale tujuan bila padanan tidak ada), dan mapping kategori EN/ID (`fat-loss`, `metabolic-health`, `healthy-aging`, `nutrition`, `muscle-mass`).
+- [x] **Konfigurasi Astro 5 Content Collections (`src/content.config.ts`):**
+  - [x] Definisikan koleksi `articles` menggunakan `glob({ pattern: '**/*.md', base: './src/content/articles' })` dan skema Zod sesuai `docs/PRD.md` §7.1 (`title`, `description` max 165, `locale`, `translationKey`, `category`, `publishedAt`, `updatedAt`, `readingTime`, `coverImage: image()`, `coverAlt`, `featured`, `draft`).
+- [x] **Perbarui Styling & Typography Scale (`src/styles/global.css`):**
+  - [x] Pertahankan seluruh token warna di `@theme` dan tambahkan skala spacing editorial, ukuran body minimum `1rem`–`1.125rem` (`16px`–`18px`) dengan `line-height: 1.65`, kelas utilitas `.container-editorial`, `.section-band`, `.btn-primary` (kontras WCAG AA di atas `#2EBFA5` memakai `#102A26` atau `#1D7E6D` dengan putih), dan `.btn-secondary`.
+- [x] **Upgrade `src/layouts/BaseLayout.astro`:**
+  - [x] Tambahkan props lengkap: `lang`, `title`, `description`, `canonicalPath`, `alternatePaths?: { en: string; id: string }`, `ogImage?: string`, `ogType?: 'website' | 'article'`, `jsonLd?: Record<string, unknown>[]`.
+  - [x] Render `<link rel="canonical">`, `<link rel="alternate" hreflang="en">`, `<link rel="alternate" hreflang="id">`, `<link rel="alternate" hreflang="x-default">`, OpenGraph, Twitter tags, dan `<script type="application/ld+json">` aman via `JSON.stringify`.
+  - [x] Tambahkan tautan aksesibel *Skip to main content* (`sr-only focus:not-sr-only`) dan wrapper landmark `<slot name="header" />`, `<main id="main-content" class="min-h-[100dvh] w-full max-w-full overflow-x-hidden">`, `<slot name="footer" />`.
+- [x] **Verifikasi & Commit F0:**
+  - [x] Pastikan `bun run check` (`astro check`) → `PASS` (0 errors) dan `bun run build` → `PASS`.
+  - [x] Commit lokal per fase oleh Lead (`git add -- <file F0> docs/plans/PLANMYFAVORITEWEB.md && git commit -m "feat(core): add bilingual data contracts, SEO helpers, Content Layer schema, and editorial assets"`).
 
 ---
 

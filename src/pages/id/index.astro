@@ -1,32 +1,29 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { SITE_SEO, SITE_URL } from '../../data/site';
+import { HOME_COPY } from '../../data/home';
+import { buildOrganizationJsonLd } from '../../lib/seo';
+
+const lang = 'id';
+const copy = HOME_COPY[lang];
 ---
 
 <BaseLayout
-  lang="id"
-  title="MY FAVORITE – AGE WELL TRANSFORMATION"
-  description="Temukan pendekatan terstruktur untuk pengelolaan lemak tubuh, kesehatan metabolisme, dan penuaan sehat melalui pendampingan wellness yang personal."
+  lang={lang}
+  title={SITE_SEO[lang].defaultTitle}
+  description={SITE_SEO[lang].homeDescription}
+  canonicalPath="/id/"
+  alternatePaths={{ en: '/', id: '/id/' }}
+  jsonLd={[buildOrganizationJsonLd(SITE_URL, lang)]}
 >
-  <main class="mx-auto flex min-h-screen max-w-4xl flex-col justify-center gap-6 px-6 py-20">
-    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-accent-accessible">
-      MY FAVORITE – AGE WELL TRANSFORMATION
-    </p>
-    <h1 class="font-display text-5xl font-semibold tracking-tight text-ink">
-      Menua dengan Sehat. Tetap Kuat. Hidup Lebih Bermakna.
+  <section class="container-editorial py-24">
+    <p class="eyebrow-label">{copy.hero.eyebrow}</p>
+    <h1 class="mt-4 font-display text-5xl font-semibold tracking-tight text-ink">
+      {copy.hero.headline}
     </h1>
-    <p class="max-w-2xl text-lg leading-relaxed text-ink-muted">
-      Temukan pendekatan terstruktur untuk pengelolaan lemak tubuh, kesehatan metabolisme, dan penuaan sehat melalui pendampingan wellness yang personal.
-    </p>
-    <div class="flex flex-wrap items-center gap-4 pt-2">
-      <span class="inline-flex min-h-11 items-center rounded-full bg-accent px-6 py-3 text-sm font-semibold text-accent-ink">
-        MULAI PERJALANAN WELLNESS ANDA
-      </span>
-      <a
-        href="/"
-        class="inline-flex min-h-11 items-center rounded-full border border-border px-5 py-3 text-sm font-medium text-ink hover:bg-canvas-subtle"
-      >
-        English (/)
-      </a>
+    <p class="mt-4 max-w-2xl text-lg text-ink-muted">{copy.hero.subheadline}</p>
+    <div class="mt-8 flex flex-wrap gap-4">
+      <a href="/" class="btn-secondary">English (/)</a>
     </div>
-  </main>
+  </section>
 </BaseLayout>

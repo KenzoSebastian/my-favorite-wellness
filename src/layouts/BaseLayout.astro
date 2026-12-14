@@ -6,13 +6,47 @@ import '@fontsource/plus-jakarta-sans/500.css';
 import '@fontsource/plus-jakarta-sans/600.css';
 import '../styles/global.css';
 
+import type { Locale } from '../data/navigation';
+import { NAV_UI } from '../data/navigation';
+import { BRAND, SITE_URL } from '../data/site';
+import { buildHreflangUrls } from '../lib/i18n';
+
 interface Props {
+  lang: Locale;
   title: string;
   description: string;
-  lang: 'en' | 'id';
+  canonicalPath?: string;
+  alternatePaths?: Partial<Record<Locale, string>>;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>[];
 }
 
-const { title, description, lang } = Astro.props;
+const {
+  lang,
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  alternatePaths,
+  ogImage,
+  ogType = 'website',
+  jsonLd = [],
+} = Astro.props;
+
+const { canonicalUrl, enUrl, idUrl, xDefaultUrl } = buildHreflangUrls(
+  SITE_URL,
+  canonicalPath,
+  alternatePaths
+);
+
+const resolvedOgImage = ogImage
+  ? ogImage.startsWith('http')
+    ? ogImage
+    : `${SITE_URL.replace(/\/+$/, '')}${ogImage.startsWith('/') ? ogImage : `/${ogImage}`}`
+  : undefined;
+
+const ogLocale = lang === 'id' ? 'id_ID' : 'en_US';
+const ui = NAV_UI[lang];
 ---
 
 <!doctype html>
@@ -23,8 +57,41 @@ const { title, description, lang } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
+
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="id" href={idUrl} />
+    <link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
+
+    <meta property="og:site_name" content={BRAND.fullName} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    {resolvedOgImage && <meta property="og:image" content={resolvedOgImage} />}
+
+    <meta name="twitter:card" content={resolvedOgImage ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {resolvedOgImage && <meta name="twitter:image" content={resolvedOgImage} />}
+
+    {jsonLd.map((entry) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(entry)} />
+    ))}
   </head>
-  <body class="min-h-screen bg-canvas text-ink">
-    <slot />
+  <body class="flex min-h-[100dvh] flex-col bg-canvas text-ink">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-accent-ink"
+    >
+      {ui.skipToContent}
+    </a>
+    <slot name="header" />
+    <main id="main-content" class="w-full max-w-full flex-1 overflow-x-hidden">
+      <slot />
+    </main>
+    <slot name="footer" />
   </body>
 </html>
