@@ -150,18 +150,18 @@ Persetujuan atas plan ini mencakup penunjukan dua reviewer independen lintas kel
 ### [ ] Fase 2 — Homepage Bagian Atas (Hero, About, Our Approach 4 Pilar)
 > Delegasi: worker (`codex/gpt-6.2-sol`, worktree terpisah, paralel di Gelombang 2)
 
-- [ ] **Buat `src/components/sections/Hero.astro`:**
-  - [ ] Terima props `{ lang: Locale }`; ambil copy dari `src/data/home.ts` dan foto `hero-wellness.jpg` via `astro:assets` `<Image loading="eager" fetchpriority="high" />`.
-  - [ ] Tampilkan exact headline EN `"Age Well. Feel Strong. Live Better."` (dan padanan ID `"Menua dengan Sehat. Tetap Kuat. Hidup Lebih Bermakna."`), exact subheadline, primary CTA `"START YOUR WELLNESS JOURNEY"` / `"MULAI PERJALANAN WELLNESS ANDA"` menuju `#consultation`, serta micro-link `"Explore Our Approach"` menuju `#approach`.
-  - [ ] Pastikan H1 maksimal 2–3 baris di desktop, seluruh CTA above-the-fold pada `1280x800` tanpa overflow pada `360px`.
-- [ ] **Buat `src/components/sections/About.astro`:**
-  - [ ] Gunakan `id="about"`, layout asimetris 2 kolom editorial (narasi kanan/kiri berpasangan dengan `about-lifestyle.jpg` di frame halus slate-mist), body text minimum `17px` (`text-[1.0625rem]` / `leading-relaxed`) untuk kenyamanan pembaca wanita usia 35–55 tahun.
-- [ ] **Buat `src/components/sections/Approach.astro`:**
-  - [ ] Gunakan `id="approach"`, tampilkan 4 pilar wajib: (01) *Fat Loss & Body Transformation*, (02) *Metabolic Health*, (03) *Healthy Aging*, (04) *Nutrition & Wellness Support*.
-  - [ ] Desain grid 2x2 atau 4-kolom editorial bernomor bersih dengan hairline border `#DDE3E6` dan aksen Mint-Teal lembut tanpa ikon SVG generik murahan maupun kartu SaaS bising.
-- [ ] **Verifikasi Fase 2 (oleh Worker di worktree, lalu Lead saat integrasi):**
-  - [ ] Cek TypeScript & komponen dengan `bun run check` (`PASS`).
-  - [ ] Lead mengintegrasikan patch dari worktree Worker A, memastikan hanya 3 berkas `Hero.astro`, `About.astro`, `Approach.astro` yang disentuh, lalu membuat commit lokal F2 (`feat(home): add Hero, About, and Four-Pillar Approach sections`).
+- [x] **Buat `src/components/sections/Hero.astro`:**
+  - [x] Terima props `{ lang: Locale }`; ambil copy dari `src/data/home.ts` dan foto `hero-wellness.jpg` via `astro:assets` `<Image loading="eager" fetchpriority="high" />`.
+  - [x] Tampilkan exact headline EN `"Age Well. Feel Strong. Live Better."` (dan padanan ID `"Menua dengan Sehat. Tetap Kuat. Hidup Lebih Bermakna."`), exact subheadline, primary CTA `"START YOUR WELLNESS JOURNEY"` / `"MULAI PERJALANAN WELLNESS ANDA"` menuju `#consultation`, serta micro-link `"Explore Our Approach"` menuju `#approach`.
+  - [x] Pastikan H1 maksimal 2–3 baris di desktop, seluruh CTA above-the-fold pada `1280x800` tanpa overflow pada `360px`.
+- [x] **Buat `src/components/sections/About.astro`:**
+  - [x] Gunakan `id="about"`, layout asimetris 2 kolom editorial (narasi kanan/kiri berpasangan dengan `about-lifestyle.jpg` di frame halus slate-mist), body text minimum `17px` (`text-[1.0625rem]` / `leading-relaxed`) untuk kenyamanan pembaca wanita usia 35–55 tahun.
+- [x] **Buat `src/components/sections/Approach.astro`:**
+  - [x] Gunakan `id="approach"`, tampilkan 4 pilar wajib: (01) *Fat Loss & Body Transformation*, (02) *Metabolic Health*, (03) *Healthy Aging*, (04) *Nutrition & Wellness Support*.
+  - [x] Desain grid 2x2 atau 4-kolom editorial bernomor bersih dengan hairline border `#DDE3E6` dan aksen Mint-Teal lembut tanpa ikon SVG generik murahan maupun kartu SaaS bising.
+- [x] **Verifikasi Fase 2 (oleh Worker di worktree, lalu Lead saat integrasi):**
+  - [x] Cek TypeScript & komponen dengan `bun run check` (`PASS`).
+  - [x] Lead mengintegrasikan patch dari worktree Worker A, memastikan hanya 3 berkas `Hero.astro`, `About.astro`, `Approach.astro` yang disentuh, lalu membuat commit lokal F2 (`feat(home): add Hero, About, and Four-Pillar Approach sections`).
 
 ---
 
