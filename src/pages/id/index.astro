@@ -1,29 +1,47 @@
 ---
+import { getImage } from 'astro:assets';
+import heroImage from '../../assets/images/hero-wellness.jpg';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/sections/Hero.astro';
+import About from '../../components/sections/About.astro';
+import Approach from '../../components/sections/Approach.astro';
+import Programs from '../../components/sections/Programs.astro';
+import WhyMyFavorite from '../../components/sections/WhyMyFavorite.astro';
+import Founder from '../../components/sections/Founder.astro';
+import ClientStories from '../../components/sections/ClientStories.astro';
+import JournalPreview from '../../components/journal/JournalPreview.astro';
+import ConsultationForm from '../../components/sections/ConsultationForm.astro';
 import { SITE_SEO, SITE_URL } from '../../data/site';
-import { HOME_COPY } from '../../data/home';
 import { buildOrganizationJsonLd } from '../../lib/seo';
 
 const lang = 'id';
-const copy = HOME_COPY[lang];
+const seo = SITE_SEO[lang];
+
+const ogImage = await getImage({
+  src: heroImage,
+  width: 1200,
+  height: 630,
+  format: 'jpg',
+});
 ---
 
 <BaseLayout
   lang={lang}
-  title={SITE_SEO[lang].defaultTitle}
-  description={SITE_SEO[lang].homeDescription}
+  title={seo.defaultTitle}
+  description={seo.homeDescription}
   canonicalPath="/id/"
   alternatePaths={{ en: '/', id: '/id/' }}
+  ogImage={ogImage.src}
+  ogType="website"
   jsonLd={[buildOrganizationJsonLd(SITE_URL, lang)]}
 >
-  <section class="container-editorial py-24">
-    <p class="eyebrow-label">{copy.hero.eyebrow}</p>
-    <h1 class="mt-4 font-display text-5xl font-semibold tracking-tight text-ink">
-      {copy.hero.headline}
-    </h1>
-    <p class="mt-4 max-w-2xl text-lg text-ink-muted">{copy.hero.subheadline}</p>
-    <div class="mt-8 flex flex-wrap gap-4">
-      <a href="/" class="btn-secondary">English (/)</a>
-    </div>
-  </section>
+  <Hero lang={lang} />
+  <About lang={lang} />
+  <Approach lang={lang} />
+  <Programs lang={lang} />
+  <WhyMyFavorite lang={lang} />
+  <Founder lang={lang} />
+  <ClientStories lang={lang} />
+  <JournalPreview lang={lang} />
+  <ConsultationForm lang={lang} />
 </BaseLayout>

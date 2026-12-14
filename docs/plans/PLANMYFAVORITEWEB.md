@@ -236,16 +236,16 @@ Persetujuan atas plan ini mencakup penunjukan dua reviewer independen lintas kel
 ### [ ] Fase 5A — Integrasi Flagship Homepage EN (`/`) & ID (`/id/`)
 > Delegasi: tidak (Lead — Gelombang 3)
 
-- [ ] **Rakit `src/pages/index.astro` (English Default `/`):**
-  - [ ] Gunakan `BaseLayout.astro` dengan `lang="en"`, `alternatePaths={{ en: '/', id: '/id/' }}`, dan `jsonLd={[buildOrganizationJsonLd(...)]}`.
-  - [ ] Susun urutan seksi persis sesuai `docs/PRD.md`: `Hero` → `About` → `Approach` → `Programs` → `WhyMyFavorite` → `Founder` → `ClientStories` → `JournalPreview` → `ConsultationForm` (ditutup oleh `Footer` dari layout).
-- [ ] **Rakit `src/pages/id/index.astro` (Bahasa Indonesia `/id/`):**
-  - [ ] Gunakan `BaseLayout.astro` dengan `lang="id"`, `alternatePaths={{ en: '/', id: '/id/' }}`, dan `jsonLd={[buildOrganizationJsonLd(...)]}`.
-  - [ ] Susun seluruh seksi identik dalam Bahasa Indonesia dengan smooth rhythm antar band latar (`canvas` ↔ `canvas-subtle`).
-- [ ] **Verifikasi & Commit F5A:**
-  - [ ] Jalankan `bun run check` (`PASS`) dan `bun run build` (`PASS`).
-  - [ ] Periksa `dist/sitemap-index.xml` & `dist/sitemap-0.xml` memastikan seluruh 14 URL (`/` , `/id/`, `/healthy-aging/`, `/id/healthy-aging/`, dan 10 artikel) tercakup beserta tag `xhtml:link` / `hreflang`.
-  - [ ] Commit lokal F5A oleh Lead (`feat(pages): integrate full bilingual flagship homepages for EN and ID`).
+- [x] **Rakit `src/pages/index.astro` (English Default `/`):**
+  - [x] Gunakan `BaseLayout.astro` dengan `lang="en"`, `alternatePaths={{ en: '/', id: '/id/' }}`, dan `jsonLd={[buildOrganizationJsonLd(...)]}`.
+  - [x] Susun urutan seksi persis sesuai `docs/PRD.md`: `Hero` → `About` → `Approach` → `Programs` → `WhyMyFavorite` → `Founder` → `ClientStories` → `JournalPreview` → `ConsultationForm` (ditutup oleh `Footer` dari layout).
+- [x] **Rakit `src/pages/id/index.astro` (Bahasa Indonesia `/id/`):**
+  - [x] Gunakan `BaseLayout.astro` dengan `lang="id"`, `alternatePaths={{ en: '/', id: '/id/' }}`, dan `jsonLd={[buildOrganizationJsonLd(...)]}`.
+  - [x] Susun seluruh seksi identik dalam Bahasa Indonesia dengan smooth rhythm antar band latar (`canvas` ↔ `canvas-subtle`).
+- [x] **Verifikasi & Commit F5A:**
+  - [x] Jalankan `bun run check` (`PASS`) dan `bun run build` (`PASS`).
+  - [x] Periksa `dist/sitemap-index.xml` & `dist/sitemap-0.xml` memastikan seluruh 14 URL (`/` , `/id/`, `/healthy-aging/`, `/id/healthy-aging/`, dan 10 artikel) tercakup beserta tag `xhtml:link` / `hreflang`.
+  - [x] Commit lokal F5A oleh Lead (`feat(pages): integrate full bilingual flagship homepages for EN and ID`).
 
 ---
 
