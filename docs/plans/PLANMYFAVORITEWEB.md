@@ -225,15 +225,23 @@ Persetujuan atas plan ini mencakup penunjukan dua reviewer independen lintas kel
 
 ---
 
+### [ ] Fase 3B — Curated Editorial Client Stories (`ClientStories.astro`)
+> Delegasi: tidak (Lead — tambahan sesuai permintaan Kenzo atas materi testimoni tersaring)
+
+- [x] **Perbarui `src/data/home.ts`:** Tambahkan tipe `ClientStory` dan data `stories` (3 profil wanita usia 46–51: Lilian, Inge, Evita) bebas merek, bebas watermark, bebas klaim medis/penyakit, serta bebas janji penurunan berat badan.
+- [x] **Buat `src/components/sections/ClientStories.astro`:** Grid 3 kolom editorial dengan disclaimer individual results di bawah grid.
+
+---
+
 ### [ ] Fase 5A — Integrasi Flagship Homepage EN (`/`) & ID (`/id/`)
 > Delegasi: tidak (Lead — Gelombang 3)
 
 - [ ] **Rakit `src/pages/index.astro` (English Default `/`):**
   - [ ] Gunakan `BaseLayout.astro` dengan `lang="en"`, `alternatePaths={{ en: '/', id: '/id/' }}`, dan `jsonLd={[buildOrganizationJsonLd(...)]}`.
-  - [ ] Susun urutan seksi persis sesuai `docs/PRD.md`: `Hero` → `About` → `Approach` → `Programs` → `WhyMyFavorite` → `Founder` → `JournalPreview` → `ConsultationForm` (ditutup oleh `Footer` dari layout).
+  - [ ] Susun urutan seksi persis sesuai `docs/PRD.md`: `Hero` → `About` → `Approach` → `Programs` → `WhyMyFavorite` → `Founder` → `ClientStories` → `JournalPreview` → `ConsultationForm` (ditutup oleh `Footer` dari layout).
 - [ ] **Rakit `src/pages/id/index.astro` (Bahasa Indonesia `/id/`):**
   - [ ] Gunakan `BaseLayout.astro` dengan `lang="id"`, `alternatePaths={{ en: '/', id: '/id/' }}`, dan `jsonLd={[buildOrganizationJsonLd(...)]}`.
-  - [ ] Susun ke-8 seksi identik dalam Bahasa Indonesia dengan smooth rhythm antar band latar (`canvas` ↔ `canvas-subtle`).
+  - [ ] Susun seluruh seksi identik dalam Bahasa Indonesia dengan smooth rhythm antar band latar (`canvas` ↔ `canvas-subtle`).
 - [ ] **Verifikasi & Commit F5A:**
   - [ ] Jalankan `bun run check` (`PASS`) dan `bun run build` (`PASS`).
   - [ ] Periksa `dist/sitemap-index.xml` & `dist/sitemap-0.xml` memastikan seluruh 14 URL (`/` , `/id/`, `/healthy-aging/`, `/id/healthy-aging/`, dan 10 artikel) tercakup beserta tag `xhtml:link` / `hreflang`.

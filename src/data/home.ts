@@ -24,6 +24,16 @@ export interface WhyReason {
   description: string;
 }
 
+export interface ClientStory {
+  initials: string;
+  name: string;
+  ageLabel: string;
+  role: string;
+  focusTag: string;
+  quote: string;
+  lifestyleHighlight: string;
+}
+
 export interface ConsultationFormCopy {
   eyebrow: string;
   heading: string;
@@ -92,6 +102,13 @@ export interface HomePageCopy {
     heading: string;
     intro: string;
     items: WhyReason[];
+  };
+  stories: {
+    eyebrow: string;
+    heading: string;
+    intro: string;
+    items: ClientStory[];
+    disclaimer: string;
   };
   journalPreview: {
     eyebrow: string;
@@ -257,6 +274,47 @@ export const HOME_COPY: Record<Locale, HomePageCopy> = {
             'Receive calm, judgment-free personal guidance and regular check-ins as you progress.',
         },
       ],
+    },
+    // [CLIENT INPUT]: Optional clean studio portraits or brand-free testimonial videos can be added per story.
+    stories: {
+      eyebrow: 'CLIENT EXPERIENCES',
+      heading: 'How Consistent Habits Support Midlife Vitality',
+      intro:
+        'Real stories from women navigating their forties and fifties with steady nutrition, better morning energy, and sustainable daily routines.',
+      items: [
+        {
+          initials: 'LL',
+          name: 'Lilian',
+          ageLabel: '50 years',
+          role: 'Speaker & Wellness Client',
+          focusTag: 'Graceful Aging & Vitality',
+          quote:
+            'Building consistent daily routines helped me stay energized, composed, and confident through every busy stage of my fifties.',
+          lifestyleHighlight: 'Focus: Long-term daily energy and confident appearance',
+        },
+        {
+          initials: 'IN',
+          name: 'Inge',
+          ageLabel: '46 years',
+          role: 'Corporate Professional',
+          focusTag: 'Daily Energy & Recovery',
+          quote:
+            'With practical eating habits and better rest rhythm, I started waking up refreshed and feeling steady throughout the workday.',
+          lifestyleHighlight: 'Focus: Morning freshness and balanced body composition',
+        },
+        {
+          initials: 'EV',
+          name: 'Evita',
+          ageLabel: '51 years',
+          role: 'Wellness Program Client',
+          focusTag: 'Body Composition & Comfort',
+          quote:
+            'Having personalized guidance made nutrition easier to follow every day, leaving my body feeling lighter and more comfortable in motion.',
+          lifestyleHighlight: 'Focus: Comfortable everyday movement and sustainable fit',
+        },
+      ],
+      disclaimer:
+        'Selected client experiences focused on lifestyle consistency and vitality. Individual results vary.',
     },
     journalPreview: {
       eyebrow: 'HEALTHY AGING JOURNAL',
@@ -461,6 +519,47 @@ export const HOME_COPY: Record<Locale, HomePageCopy> = {
             'Pendampingan personal yang ramah, mendengarkan tanpa menghakimi, dan hadir mendampingi progres Anda.',
         },
       ],
+    },
+    // [CLIENT INPUT]: Foto studio bersih atau video testimoni bebas merek opsional dapat ditambahkan per cerita klien.
+    stories: {
+      eyebrow: 'PENGALAMAN KLIEN',
+      heading: 'Konsistensi Kebiasaan Sehat di Usia 40 hingga 50-an',
+      intro:
+        'Kisah pilihan wanita aktif yang merasakan energi pagi lebih stabil, tidur lebih berkualitas, dan tubuh lebih nyaman dalam rutinitas harian.',
+      items: [
+        {
+          initials: 'LL',
+          name: 'Lilian',
+          ageLabel: '50 tahun',
+          role: 'Pembicara & Klien Wellness',
+          focusTag: 'Healthy Aging & Vitalitas',
+          quote:
+            'Menjaga rutinitas gaya hidup yang konsisten membantu saya tetap bugar, berstamina, dan percaya diri menjalani aktivitas di usia 50 tahun.',
+          lifestyleHighlight: 'Fokus: Vitalitas jangka panjang dan penampilan segar',
+        },
+        {
+          initials: 'IN',
+          name: 'Inge',
+          ageLabel: '46 tahun',
+          role: 'Karyawan Swasta',
+          focusTag: 'Energi Harian & Pemulihan',
+          quote:
+            'Pola makan yang lebih tertata dan kualitas istirahat yang baik membuat badan terasa jauh lebih segar saat bangun pagi.',
+          lifestyleHighlight: 'Fokus: Kesegaran pagi dan komposisi tubuh seimbang',
+        },
+        {
+          initials: 'EV',
+          name: 'Evita',
+          ageLabel: '51 tahun',
+          role: 'Klien Program Wellness',
+          focusTag: 'Kenyamanan Gerak & Tubuh',
+          quote:
+            'Pendampingan personal membuat kebiasaan nutrisi terasa realistis dijalani setiap hari, sehingga tubuh terasa lebih ringan saat bergerak.',
+          lifestyleHighlight: 'Fokus: Kenyamanan beraktivitas dan ukuran tubuh lebih fit',
+        },
+      ],
+      disclaimer:
+        'Pengalaman pilihan klien yang berfokus pada konsistensi gaya hidup dan vitalitas. Hasil setiap individu bervariasi.',
     },
     journalPreview: {
       eyebrow: 'JURNAL HEALTHY AGING',
