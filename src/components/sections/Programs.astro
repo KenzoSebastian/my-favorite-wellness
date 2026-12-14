@@ -1,0 +1,47 @@
+---
+import { HOME_COPY } from '../../data/home';
+import type { Locale } from '../../data/navigation';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const copy = HOME_COPY[lang].programs;
+---
+
+<section id="programs" class="section-band bg-canvas-subtle border-y border-border/70">
+  <div class="container-editorial">
+    <header class="mx-auto max-w-3xl text-center">
+      <p class="eyebrow-label text-slate-deep">{copy.eyebrow}</p>
+      <h2 class="mt-3 text-4xl font-semibold text-balance sm:text-5xl">{copy.heading}</h2>
+      <p class="mt-5 text-pretty text-ink-muted">{copy.intro}</p>
+    </header>
+    <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-8">
+      {copy.items.map((item) => (
+        <article class="flex min-w-0 flex-col rounded-3xl border border-border bg-canvas p-6 wrap-anywhere xl:p-8">
+          <div class="flex items-center gap-4 text-sm font-semibold text-accent-accessible tabular-nums">
+            {item.number}
+            <span class="h-px grow bg-border"></span>
+          </div>
+          <h3 class="mt-4 font-display text-2xl font-semibold text-balance">{item.title}</h3>
+          <div class="mt-6 rounded-2xl bg-canvas-subtle p-4">
+            <p class="text-sm font-semibold">{item.audienceLabel}</p>
+            <p class="mt-2 text-base text-ink-muted">{item.audience}</p>
+          </div>
+          <p class="mt-6 text-sm font-semibold">{item.focusLabel}</p>
+          <ul class="mt-3 mb-8 list-disc space-y-2 pl-5 text-base text-ink-muted marker:text-accent-accessible">
+            {item.highlights.map((highlight) => <li>{highlight}</li>)}
+          </ul>
+          <a
+            href="#consultation"
+            data-program-goal={item.goalValue}
+            class="btn-secondary w-full justify-center text-center mt-auto min-h-11 whitespace-normal focus-visible:outline-slate-deep"
+          >
+            {item.ctaLabel}
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

@@ -168,27 +168,27 @@ Persetujuan atas plan ini mencakup penunjukan dua reviewer independen lintas kel
 ### [ ] Fase 3 — Homepage Bagian Inti & Konversi (Programs, Why, Founder, WhatsApp Form)
 > Delegasi: worker (`codex/gpt-6.3-astra`, worktree terpisah, paralel di Gelombang 2)
 
-- [ ] **Buat `src/components/sections/Programs.astro`:**
-  - [ ] Gunakan `id="programs"`, tampilkan 3 Program Pendampingan Terstruktur (*Metabolic Reset & Weight Management Foundation*, *Lean Body & Fat Loss Transformation*, *Healthy Aging & Vitality Mentoring*) lengkap dengan badge *Who It's For* / *Cocok Untuk*, daftar fokus & manfaat, dan tombol CTA.
-  - [ ] **Zero Katalog / Zero MLM:** Tidak ada harga barang, diskon, SKU, atau tombol keranjang belanja.
-  - [ ] Setiap tombol CTA program membawa atribut `href="#consultation"` dan `data-program-goal="<nilai-goal>"` untuk otomatis memilih opsi tujuan di form konsultasi.
-- [ ] **Buat `src/components/sections/WhyMyFavorite.astro`:**
-  - [ ] Gunakan `id="why-my-favorite"`, tampilkan 5 keunggulan wajib dari brief (*Personalized Wellness Approach*, *Holistic Lifestyle Guidance*, *Focus on Long-Term Wellness*, *Nutrition and Lifestyle Education*, *Supportive Consultation*) dengan layout editorial 2-kolom daftar bernomor (editorial index list + ringkasan komitmen brand).
-- [ ] **Buat `src/components/sections/Founder.astro`:**
-  - [ ] Gunakan `id="founder"`, tampilkan portrait `founder-portrait.jpg` rasio `3:4`, nama/kredensial, cerita singkat, filosofi wellness, alasan membangun brand, dan quote Founder dari `src/data/site.ts` (placeholder `[CLIENT INPUT]` tampil rapi tanpa tag komentar mentah yang merusak UI).
-- [ ] **Buat `src/components/sections/ConsultationForm.astro`:**
-  - [ ] Gunakan `id="consultation"`, susun 2 kolom: kiri berisi ajakan konsultasi + Direct Contact Card (`displayPhone`, `email`, jam operasional, note non-medis); kanan berisi form 4 field:
+- [x] **Buat `src/components/sections/Programs.astro`:**
+  - [x] Gunakan `id="programs"`, tampilkan 3 Program Pendampingan Terstruktur (*Metabolic Reset & Weight Management Foundation*, *Lean Body & Fat Loss Transformation*, *Healthy Aging & Vitality Mentoring*) lengkap dengan badge *Who It's For* / *Cocok Untuk*, daftar fokus & manfaat, dan tombol CTA.
+  - [x] **Zero Katalog / Zero MLM:** Tidak ada harga barang, diskon, SKU, atau tombol keranjang belanja.
+  - [x] Setiap tombol CTA program membawa atribut `href="#consultation"` dan `data-program-goal="<nilai-goal>"` untuk otomatis memilih opsi tujuan di form konsultasi.
+- [x] **Buat `src/components/sections/WhyMyFavorite.astro`:**
+  - [x] Gunakan `id="why-my-favorite"`, tampilkan 5 keunggulan wajib dari brief (*Personalized Wellness Approach*, *Holistic Lifestyle Guidance*, *Focus on Long-Term Wellness*, *Nutrition and Lifestyle Education*, *Supportive Consultation*) dengan layout editorial 2-kolom daftar bernomor (editorial index list + ringkasan komitmen brand).
+- [x] **Buat `src/components/sections/Founder.astro`:**
+  - [x] Gunakan `id="founder"`, tampilkan portrait `founder-portrait.jpg` rasio `3:4`, nama/kredensial, cerita singkat, filosofi wellness, alasan membangun brand, dan quote Founder dari `src/data/site.ts` (placeholder `[CLIENT INPUT]` tampil rapi tanpa tag komentar mentah yang merusak UI).
+- [x] **Buat `src/components/sections/ConsultationForm.astro`:**
+  - [x] Gunakan `id="consultation"`, susun 2 kolom: kiri berisi ajakan konsultasi + Direct Contact Card (`displayPhone`, `email`, jam operasional, note non-medis); kanan berisi form 4 field:
     1. Full Name / Nama Lengkap (`required`)
     2. Age Range / Rentang Usia (`Under 35`, `35–44`, `45–55`, `55+`)
     3. Primary Wellness Goal / Fokus Tujuan (`Fat Loss & Body Transformation`, `Metabolic Health`, `Healthy Aging & Longevity`, `Weight Management`, `Nutrition & Wellness Support`)
     4. Preferred Time or Note / Catatan (optional textarea)
-  - [ ] Implementasikan vanilla TypeScript client script terhubung ke `buildConsultationMessage` & `buildWhatsAppUrl`:
+  - [x] Implementasikan vanilla TypeScript client script terhubung ke `buildConsultationMessage` & `buildWhatsAppUrl`:
     - Dengarkan event klik `[data-program-goal]` untuk auto-pilih dropdown goal & fokuskan form dengan halus.
     - Validasi aksesibel inline (`aria-invalid="true"` dan region `aria-live="polite"`).
     - Saat submit valid, buka `wa.me` via `window.open(..., '_blank', 'noopener,noreferrer')` **dan** tampilkan panel konfirmasi fallback berisi tautan manual `<a href="..." target="_blank" rel="noopener noreferrer">` ("Open WhatsApp Directly" / "Buka WhatsApp Langsung") + tombol salin pesan ke clipboard ("Copy Message" / "Salin Pesan").
-- [ ] **Verifikasi Fase 3 (oleh Worker di worktree, lalu Lead saat integrasi):**
-  - [ ] Cek TypeScript & komponen dengan `bun run check` (`PASS`).
-  - [ ] Lead mengintegrasikan patch dari worktree Worker B, memastikan hanya 4 berkas section yang disentuh, lalu membuat commit lokal F3 (`feat(home): add Programs, Why, Founder, and WhatsApp ConsultationForm sections`).
+- [x] **Verifikasi Fase 3 (oleh Worker di worktree, lalu Lead saat integrasi):**
+  - [x] Cek TypeScript & komponen dengan `bun run check` (`PASS`).
+  - [x] Lead mengintegrasikan patch dari worktree Worker B, memastikan hanya 4 berkas section yang disentuh, lalu membuat commit lokal F3 (`feat(home): add Programs, Why, Founder, and WhatsApp ConsultationForm sections`).
 
 ---
 

@@ -1,0 +1,222 @@
+---
+import { HOME_COPY } from '../../data/home';
+import type { Locale } from '../../data/navigation';
+import { SITE_CONTACT } from '../../data/site';
+import { sanitizePhoneDigits } from '../../lib/whatsapp';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const copy = HOME_COPY[lang].consultation;
+const directUrl = `https://wa.me/${sanitizePhoneDigits(SITE_CONTACT.whatsappNumber)}`;
+const control = 'mt-2 min-h-11 w-full min-w-0 rounded-xl border border-slate bg-canvas px-3 py-2 text-base text-ink placeholder:text-slate-deep aria-invalid:border-red-800';
+const errorStyle = 'mt-2 text-sm text-red-800';
+const contactLink = 'underline underline-offset-4 hover:text-ink';
+---
+
+<section id="consultation" class="section-band bg-canvas">
+  <div class="container-editorial grid grid-cols-1 gap-8 wrap-anywhere lg:grid-cols-12 lg:gap-x-12">
+    <header class="lg:col-span-5">
+      <p class="eyebrow-label">{copy.eyebrow}</p>
+      <h2 class="mt-3 text-4xl font-semibold text-balance sm:text-5xl">{copy.heading}</h2>
+      <p class="mt-5 text-ink-muted">{copy.description}</p>
+    </header>
+
+    <div class="row-start-3 rounded-3xl border border-border p-6 lg:col-span-5 lg:row-start-2 lg:self-start">
+      <h3 class="text-2xl font-semibold">{copy.contactCardTitle}</h3>
+      <dl class="mt-5 space-y-4 text-base text-ink-muted">
+        <div>
+          <dt class="font-semibold text-ink">{copy.phoneLabel}</dt>
+          <dd><a class={contactLink} href={directUrl} target="_blank" rel="noopener noreferrer">{SITE_CONTACT.displayPhone}</a></dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-ink">{copy.emailLabel}</dt>
+          <dd><a class={contactLink} href={`mailto:${SITE_CONTACT.email}`}>{SITE_CONTACT.email}</a></dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-ink">{copy.hoursLabel}</dt>
+          <dd>{SITE_CONTACT.consultationHours[lang]}</dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-ink">{copy.locationLabel}</dt>
+          <dd>{SITE_CONTACT.location[lang]}</dd>
+        </div>
+        <div>
+          <dt class="font-semibold text-ink">{copy.instagramLabel}</dt>
+          <dd><a class={contactLink} href={SITE_CONTACT.instagramUrl} target="_blank" rel="noopener noreferrer">{SITE_CONTACT.instagramHandle}</a></dd>
+        </div>
+      </dl>
+    </div>
+
+    <form
+      class="min-w-0 space-y-5 rounded-3xl border border-border bg-canvas-subtle/60 p-6 sm:p-8 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:self-start"
+      data-consultation-form
+      data-lang={lang}
+      data-wa-phone={SITE_CONTACT.whatsappNumber}
+      data-copied-label={copy.copiedLabel}
+      data-copy-label={copy.copyMessageLabel}
+      aria-labelledby="consult-title"
+      novalidate
+    >
+      <h3 id="consult-title" class="text-3xl font-semibold">{copy.formTitle}</h3>
+      <p data-preselected hidden aria-live="polite" class="rounded-xl bg-accent-tint p-4 text-base text-accent-ink">
+        {copy.preselectedNotice}
+      </p>
+      <div>
+        <label for="consult-name" class="font-medium">{copy.nameLabel}</label>
+        <input id="consult-name" name="name" type="text" required autocomplete="name"
+          class={control} placeholder={copy.namePlaceholder} aria-describedby="consult-name-error" />
+        <p id="consult-name-error" hidden aria-live="polite" class={errorStyle}>{copy.nameError}</p>
+      </div>
+      <div>
+        <label for="consult-age" class="font-medium">{copy.ageRangeLabel}</label>
+        <select id="consult-age" name="ageRange" required class={control} aria-describedby="consult-age-error">
+          <option value="">{copy.ageRangePlaceholder}</option>
+          {copy.ageOptions.map((age) => <option value={age}>{age}</option>)}
+        </select>
+        <p id="consult-age-error" hidden aria-live="polite" class={errorStyle}>{copy.ageRangeError}</p>
+      </div>
+      <div>
+        <label for="consult-goal" class="font-medium">{copy.goalLabel}</label>
+        <select id="consult-goal" name="goal" required class={control} aria-describedby="consult-goal-error">
+          <option value="">{copy.goalPlaceholder}</option>
+          {copy.goalOptions.map((goal) => <option value={goal}>{goal}</option>)}
+        </select>
+        <p id="consult-goal-error" hidden aria-live="polite" class={errorStyle}>{copy.goalError}</p>
+      </div>
+      <div>
+        <label for="consult-notes" class="font-medium">{copy.notesLabel}</label>
+        <textarea id="consult-notes" name="notes" rows="3" class={control} placeholder={copy.notesPlaceholder}></textarea>
+      </div>
+      <div>
+        <button type="submit" disabled class="btn-primary w-full justify-center min-h-11 cursor-pointer text-center whitespace-normal hover:bg-accent-accessible">
+          {copy.submitLabel}
+        </button>
+        <p class="mt-3 text-center text-sm text-ink-muted">{copy.privacyNote}</p>
+      </div>
+      <div data-wa-fallback hidden aria-live="polite" class="border-t border-border pt-5">
+        <h4 class="font-semibold">{copy.fallbackTitle}</h4>
+        <p class="mt-2 text-base text-ink-muted">{copy.fallbackDescription}</p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <a data-wa-fallback-link target="_blank" rel="noopener noreferrer" class="btn-secondary min-h-11 text-center whitespace-normal">
+            {copy.openWhatsAppLabel}
+          </a>
+          <button type="button" data-wa-copy-btn class="btn-secondary min-h-11 cursor-pointer whitespace-normal">
+            {copy.copyMessageLabel}
+          </button>
+        </div>
+        <textarea data-manual-copy hidden readonly rows="6" class={control} aria-label={copy.copyMessageLabel}></textarea>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { buildConsultationMessage, buildWhatsAppUrl } from '../../lib/whatsapp';
+
+  const form = document.querySelector<HTMLFormElement>('[data-consultation-form]');
+  if (form) {
+    const { lang, waPhone, copiedLabel, copyLabel } = form.dataset;
+    const name = form.querySelector<HTMLInputElement>('#consult-name')!;
+    const age = form.querySelector<HTMLSelectElement>('#consult-age')!;
+    const goal = form.querySelector<HTMLSelectElement>('#consult-goal')!;
+    const notes = form.querySelector<HTMLTextAreaElement>('#consult-notes')!;
+    const notice = form.querySelector<HTMLElement>('[data-preselected]')!;
+    const fallback = form.querySelector<HTMLElement>('[data-wa-fallback]')!;
+    const fallbackLink = form.querySelector<HTMLAnchorElement>('[data-wa-fallback-link]')!;
+    const copyButton = form.querySelector<HTMLButtonElement>('[data-wa-copy-btn]')!;
+    const manualCopy = form.querySelector<HTMLTextAreaElement>('[data-manual-copy]')!;
+    let lastMessage = '';
+    let labelTimer: number | undefined;
+
+    function resetFallback() {
+      lastMessage = '';
+      fallback.hidden = true;
+      fallbackLink.removeAttribute('href');
+      manualCopy.hidden = true;
+      manualCopy.value = '';
+      window.clearTimeout(labelTimer);
+      copyButton.textContent = copyLabel!;
+    }
+
+    function validate(field: HTMLInputElement | HTMLSelectElement) {
+      const valid = field.value.trim() !== '';
+      field.setAttribute('aria-invalid', String(!valid));
+      document.getElementById(`${field.id}-error`)!.hidden = valid;
+      return valid;
+    }
+
+    const fields = [name, age, goal];
+    form.addEventListener('input', (event) => {
+      if (lastMessage) resetFallback();
+      if (event.target === goal) notice.hidden = true;
+      const field = fields.find((item) => item === event.target);
+      if (field?.getAttribute('aria-invalid') === 'true') validate(field);
+    });
+
+    document.querySelectorAll<HTMLAnchorElement>('[data-program-goal]').forEach((link) => {
+      link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        const value = link.dataset.programGoal;
+        if (!value || !Array.from(goal.options).some((option) => option.value === value)) return;
+
+        event.preventDefault();
+        resetFallback();
+        goal.value = value;
+        validate(goal);
+        notice.hidden = false;
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        name.focus({ preventScroll: true });
+        document.getElementById('consultation')?.scrollIntoView({
+          behavior: reducedMotion ? 'instant' : 'smooth',
+        });
+      });
+    });
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      resetFallback();
+      const invalid = fields.filter((field) => !validate(field));
+      if (invalid.length) {
+        invalid[0].focus();
+        return;
+      }
+      if (!waPhone || (lang !== 'en' && lang !== 'id')) return;
+
+      lastMessage = buildConsultationMessage(lang, {
+        name: name.value.trim(),
+        ageRange: age.value.trim(),
+        goal: goal.value.trim(),
+        notes: notes.value.trim(),
+      });
+      const url = buildWhatsAppUrl(waPhone, lastMessage);
+      fallbackLink.href = url;
+      fallback.hidden = false;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    copyButton.addEventListener('click', async () => {
+      const message = lastMessage;
+      if (!message) return;
+      try {
+        if (!navigator.clipboard) throw new Error();
+        await navigator.clipboard.writeText(message);
+        if (message !== lastMessage) return;
+        manualCopy.hidden = true;
+        copyButton.textContent = copiedLabel!;
+        window.clearTimeout(labelTimer);
+        labelTimer = window.setTimeout(() => { copyButton.textContent = copyLabel!; }, 2000);
+      } catch {
+        if (message !== lastMessage) return;
+        manualCopy.value = message;
+        manualCopy.hidden = false;
+        manualCopy.select();
+      }
+    });
+
+    // Keep native submission disabled until the local message handler is ready.
+    form.querySelector<HTMLButtonElement>('button[type="submit"]')!.disabled = false;
+  }
+</script>

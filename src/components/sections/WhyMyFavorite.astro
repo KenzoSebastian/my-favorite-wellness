@@ -1,0 +1,32 @@
+---
+import { HOME_COPY } from '../../data/home';
+import type { Locale } from '../../data/navigation';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const copy = HOME_COPY[lang].why;
+---
+
+<section id="why-my-favorite" class="section-band bg-canvas">
+  <div class="container-editorial grid gap-10 lg:grid-cols-12 lg:gap-8">
+    <header class="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
+      <p class="eyebrow-label">{copy.eyebrow}</p>
+      <h2 class="mt-3 text-4xl font-semibold text-balance sm:text-5xl">{copy.heading}</h2>
+      <p class="mt-5 text-pretty text-ink-muted">{copy.intro}</p>
+    </header>
+    <ol class="border-t border-border lg:col-span-6 lg:col-start-7">
+      {copy.items.map((item) => (
+        <li class="flex gap-5 border-b border-border py-6 sm:gap-8">
+          <span class="pt-1 font-semibold text-accent-accessible tabular-nums" aria-hidden="true">{item.number}</span>
+          <div class="min-w-0">
+            <h3 class="text-2xl font-semibold text-balance">{item.title}</h3>
+            <p class="mt-2 text-base leading-7 text-ink-muted">{item.description}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
