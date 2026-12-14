@@ -1,13 +1,22 @@
 # Laporan Progres Pengembangan — MY FAVORITE – AGE WELL TRANSFORMATION
 
 ## Ringkasan Status Proyek
-- **Status Saat Ini:** Tahap 2 (`$project-bootstrap`) selesai — Menunggu persetujuan untuk lanjut ke Tahap 3 (`PLAN`).
+- **Status Saat Ini:** Tahap 1 (PRD), Tahap 2 (`$project-bootstrap`), & README disetujui (`COMPLETED ✅`) — Siap lanjut ke Tahap 3 (`PLAN` di `docs/plans/`).
 - **Tech Stack Terkunci:** Astro `5.18.2` | Tailwind CSS `4.3.5` (`@tailwindcss/vite`) | TypeScript `5.9.3` (strict) | `@astrojs/sitemap` `3.7.8` | `@fontsource` (`Cormorant Garamond` & `Plus Jakarta Sans`) | Bun `1.4.5`
 
 ## Log Checkpoint Terbaru
 
+### [2026-12-14 21:13 WIB] — Tambah README.md Repositori Publik
+- **Status:** `COMPLETED ✅ (Disetujui 2026-12-14 21:15 WIB)`
+- **Author:** Antigravity
+- **Ringkasan Capaian:**
+  - Membuat [README.md](./README.md) di root repositori (ringkasan status, tech stack Astro 5 + Tailwind v4 + Bun, arsitektur i18n, perintah Bun, struktur ringkas, tautan dokumentasi, dan disclaimer non-medis).
+  - Menyelaraskan peta direktori di [docs/PROJECT-STRUCTURE.md](./docs/PROJECT-STRUCTURE.md) dan mencatat log di `.changelog/2026-12-14_add-readme.md`.
+- **Verifikasi:** Compliance keyword scan (`PASS`, 0 hits), seluruh tautan relatif di `README.md` terverifikasi ada di disk (`PASS`).
+- **Langkah Berikutnya:** Tunggu persetujuan Kenzo (plus approval tahap bootstrap bila sekaligus) lalu lanjut ke Tahap 3 (`PLAN` di `docs/plans/`).
+
 ### [2026-12-14 20:54 WIB] — PRD Approved & Project Bootstrap (Preset Standard)
-- **Status:** `IMPLEMENTED — AWAITING APPROVAL`
+- **Status:** `COMPLETED ✅ (Disetujui 2026-12-14 21:15 WIB)`
 - **Author:** Antigravity
 - **Ringkasan Capaian:**
   - Mengubah status [docs/PRD.md](./docs/PRD.md) menjadi `APPROVED`.

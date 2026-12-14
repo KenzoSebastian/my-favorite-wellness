@@ -16,6 +16,7 @@ website ii/
 │       ├── seo/                              # Technical SEO & JSON-LD (addyosmani/web-quality-skills)
 │       └── web-design-guidelines/            # Audit UI & WCAG (vercel-labs/agent-skills)
 ├── .changelog/
+│   ├── 2026-12-14_add-readme.md
 │   └── 2026-12-14_prd-and-project-bootstrap.md
 ├── docs/
 │   ├── plans/
@@ -41,6 +42,7 @@ website ii/
 ├── bun.lock                                  # Lockfile resmi Bun
 ├── laporan.md                                # Dashboard status & checkpoint proyek (Preset Standard)
 ├── package.json                              # Manifest paket & skrip Astro
+├── README.md                                 # Ringkasan proyek, tech stack, & panduan Bun publik
 ├── skills-lock.json                          # Lockfile project skills terpasang
 └── tsconfig.json                             # Konfigurasi TypeScript (extends astro/tsconfigs/strict)
 ```
