@@ -17,10 +17,12 @@ website ii/
 │       └── web-design-guidelines/            # Audit UI & WCAG (vercel-labs/agent-skills)
 ├── .changelog/
 │   ├── 2026-12-14_add-readme.md
+│   ├── 2026-12-14_create-implementation-plan.md
 │   └── 2026-12-14_prd-and-project-bootstrap.md
 ├── docs/
 │   ├── plans/
-│   │   └── .gitkeep                          # Folder rencana kerja teknis (PLAN<NAMA>.md)
+│   │   ├── .gitkeep                          # Penanda folder rencana kerja teknis
+│   │   └── PLANMYFAVORITEWEB.md              # Rencana implementasi Mode ORKESTRASI (4 gelombang)
 │   ├── DESIGN-SYSTEM.md                      # Ekstraksi token warna & tipografi dari src/styles/global.css
 │   ├── PRD.md                                # Product Requirements Document (APPROVED)
 │   └── PROJECT-STRUCTURE.md                  # Peta arsitektur aktual proyek (berkas ini)
