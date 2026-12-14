@@ -1,0 +1,132 @@
+---
+import type { Locale } from '../../data/navigation';
+import { NAV_ITEMS, NAV_UI } from '../../data/navigation';
+import { BRAND, SITE_CONTACT, SITE_SEO, WELLNESS_DISCLAIMER } from '../../data/site';
+import { getLocalizedHomePath, getSwitchLanguageHref, resolveNavHref } from '../../lib/i18n';
+import { sanitizePhoneDigits } from '../../lib/whatsapp';
+
+interface Props {
+  lang: Locale;
+  currentPath: string;
+  alternatePaths?: Partial<Record<Locale, string>>;
+}
+
+const { lang, currentPath, alternatePaths } = Astro.props;
+const navItems = NAV_ITEMS[lang];
+const ui = NAV_UI[lang];
+const seo = SITE_SEO[lang];
+
+const homeHref = getLocalizedHomePath(lang);
+const enSwitchHref = getSwitchLanguageHref(currentPath, 'en', alternatePaths);
+const idSwitchHref = getSwitchLanguageHref(currentPath, 'id', alternatePaths);
+const whatsappHref = `https://wa.me/${sanitizePhoneDigits(SITE_CONTACT.whatsappNumber)}`;
+---
+
+<footer class="border-t border-border bg-canvas-subtle text-ink">
+  <div class="container-editorial py-14 lg:py-16">
+    <div class="grid gap-10 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <a href={homeHref} class="inline-flex flex-col">
+          <span class="font-display text-2xl font-semibold tracking-[0.06em] text-ink">
+            {BRAND.shortName}
+          </span>
+          <span class="mt-1 text-[0.6875rem] font-semibold tracking-[0.22em] text-slate-deep">
+            {BRAND.subTag}
+          </span>
+        </a>
+        <p class="mt-4 max-w-md text-sm leading-relaxed text-ink-muted">
+          {seo.footerTagline}
+        </p>
+      </div>
+
+      <div class="md:col-span-3">
+        <h2 class="font-sans text-xs font-semibold tracking-[0.18em] text-slate-deep uppercase">
+          {ui.footerQuickLinksTitle}
+        </h2>
+        <ul class="mt-4 flex flex-col gap-1">
+          {
+            navItems.map((item) => (
+              <li>
+                <a
+                  href={resolveNavHref(item.path, item.hash)}
+                  class="inline-flex min-h-11 items-center text-sm text-ink-muted transition-colors hover:text-ink"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="md:col-span-4">
+        <h2 class="font-sans text-xs font-semibold tracking-[0.18em] text-slate-deep uppercase">
+          {ui.footerContactTitle}
+        </h2>
+        <div class="mt-4 space-y-2.5 text-sm text-ink-muted">
+          <p>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-11 items-center font-medium text-ink underline decoration-border underline-offset-4 hover:decoration-accent"
+            >
+              WhatsApp: {SITE_CONTACT.displayPhone}
+            </a>
+          </p>
+          <p>
+            <a
+              href={`mailto:${SITE_CONTACT.email}`}
+              class="inline-flex min-h-11 items-center text-ink-muted hover:text-ink"
+            >
+              {SITE_CONTACT.email}
+            </a>
+          </p>
+          <p>{SITE_CONTACT.consultationHours[lang]}</p>
+          <p>{SITE_CONTACT.location[lang]}</p>
+        </div>
+
+        <div class="mt-6">
+          <p class="text-xs font-semibold tracking-[0.18em] text-slate-deep uppercase">
+            {ui.footerLanguageTitle}
+          </p>
+          <div class="mt-2 inline-flex items-center rounded-full border border-border bg-canvas p-1">
+            <a
+              href={enSwitchHref}
+              hreflang="en"
+              aria-current={lang === 'en' ? 'page' : undefined}
+              class:list={[
+                'inline-flex min-h-9 items-center rounded-full px-3.5 text-xs font-semibold transition-colors',
+                lang === 'en' ? 'bg-ink text-canvas' : 'text-ink-muted hover:text-ink',
+              ]}
+            >
+              EN
+            </a>
+            <a
+              href={idSwitchHref}
+              hreflang="id"
+              aria-current={lang === 'id' ? 'page' : undefined}
+              class:list={[
+                'inline-flex min-h-9 items-center rounded-full px-3.5 text-xs font-semibold transition-colors',
+                lang === 'id' ? 'bg-ink text-canvas' : 'text-ink-muted hover:text-ink',
+              ]}
+            >
+              ID
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-12 rounded-2xl border border-border bg-accent-tint/55 p-5 sm:p-6">
+      <p class="text-xs leading-relaxed text-ink-muted">
+        {WELLNESS_DISCLAIMER[lang]}
+      </p>
+    </div>
+
+    <div class="mt-8 flex flex-col gap-2 border-t border-border pt-6 text-xs text-slate-deep sm:flex-row sm:items-center sm:justify-between">
+      <p>{seo.copyright}</p>
+      <p>{SITE_CONTACT.instagramHandle}</p>
+    </div>
+  </div>
+</footer>

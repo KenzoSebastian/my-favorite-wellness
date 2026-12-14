@@ -130,20 +130,20 @@ Persetujuan atas plan ini mencakup penunjukan dua reviewer independen lintas kel
 ### [ ] Fase 1 — Shell Global (Navbar, Mobile Drawer, Footer)
 > Delegasi: tidak (Lead)
 
-- [ ] **Buat `src/components/layout/Navbar.astro`:**
-  - [ ] Render wordmark editorial `MY FAVORITE` + sub-tag `AGE WELL TRANSFORMATION` yang mengarah ke `/` (EN) atau `/id/` (ID).
-  - [ ] Render 6 menu navigasi dari `src/data/navigation.ts` dengan resolusi path lintas halaman (`/#about`, `/#approach`, `/#programs`, `/healthy-aging`, `/#consultation` untuk EN, dan `/id/#...` untuk ID) serta state aktif ketika berada di rute `/healthy-aging*`.
-  - [ ] Render Language Switcher `EN | ID` menggunakan `alternatePaths` dari halaman (menjaga padanan slug artikel atau rute saat ini) dengan atribut `aria-current="page"` pada locale aktif.
-  - [ ] Render tombol CTA `BOOK A CONSULTATION` / `JADWALKAN KONSULTASI` yang mengarah ke `#consultation` (atau `/#consultation` / `/id/#consultation` bila di halaman artikel) dengan target sentuh >= `44px`.
-  - [ ] Implementasikan tombol menu mobile & drawer aksesibel (vanilla TS ringan: toggle `aria-expanded`, tutup saat `Escape`, klik backdrop, atau klik salah satu tautan anchor; kunci scroll body saat terbuka tanpa memicu layout shift).
-- [ ] **Buat `src/components/layout/Footer.astro`:**
-  - [ ] Susun 3 kolom bersih di atas latar `#F5F7F8` / `#E9EDEF` border atas `#DDE3E6`: (1) Identitas & deskripsi singkat brand, (2) Quick Links 6 item navigasi, (3) Info kontak placeholder dari `src/data/site.ts` + jam respons + Language Switcher `EN | ID`.
-  - [ ] Render kotak *Non-Medical Wellness Disclaimer* penuh di bagian bawah sesuai bahasa aktif (`en` / `id`) + hak cipta `© 2026 MY FAVORITE – AGE WELL TRANSFORMATION. All rights reserved.`.
-- [ ] **Integrasikan Shell ke `src/layouts/BaseLayout.astro`:**
-  - [ ] Pasang `<Navbar />` dan `<Footer />` sebagai bagian standar layout agar otomatis dipakai di `/`, `/id/`, indeks artikel, dan detail artikel.
-- [ ] **Verifikasi & Commit F1:**
-  - [ ] Uji `bun run check` (`PASS`) dan `bun run build` (`PASS`).
-  - [ ] Commit lokal F1 oleh Lead (`feat(layout): implement bilingual sticky navbar, accessible mobile drawer, and compliant footer`).
+- [x] **Buat `src/components/layout/Navbar.astro`:**
+  - [x] Render wordmark editorial `MY FAVORITE` + sub-tag `AGE WELL TRANSFORMATION` yang mengarah ke `/` (EN) atau `/id/` (ID).
+  - [x] Render 6 menu navigasi dari `src/data/navigation.ts` dengan resolusi path lintas halaman (`/#about`, `/#approach`, `/#programs`, `/healthy-aging`, `/#consultation` untuk EN, dan `/id/#...` untuk ID) serta state aktif ketika berada di rute `/healthy-aging*`.
+  - [x] Render Language Switcher `EN | ID` menggunakan `alternatePaths` dari halaman (menjaga padanan slug artikel atau rute saat ini) dengan atribut `aria-current="page"` pada locale aktif.
+  - [x] Render tombol CTA `BOOK A CONSULTATION` / `JADWALKAN KONSULTASI` yang mengarah ke `#consultation` (atau `/#consultation` / `/id/#consultation` bila di halaman artikel) dengan target sentuh >= `44px`.
+  - [x] Implementasikan tombol menu mobile & drawer aksesibel (vanilla TS ringan: toggle `aria-expanded`, tutup saat `Escape`, klik backdrop, atau klik salah satu tautan anchor; kunci scroll body saat terbuka tanpa memicu layout shift).
+- [x] **Buat `src/components/layout/Footer.astro`:**
+  - [x] Susun 3 kolom bersih di atas latar `#F5F7F8` / `#E9EDEF` border atas `#DDE3E6`: (1) Identitas & deskripsi singkat brand, (2) Quick Links 6 item navigasi, (3) Info kontak placeholder dari `src/data/site.ts` + jam respons + Language Switcher `EN | ID`.
+  - [x] Render kotak *Non-Medical Wellness Disclaimer* penuh di bagian bawah sesuai bahasa aktif (`en` / `id`) + hak cipta `© 2026 MY FAVORITE – AGE WELL TRANSFORMATION. All rights reserved.`.
+- [x] **Integrasikan Shell ke `src/layouts/BaseLayout.astro`:**
+  - [x] Pasang `<Navbar />` dan `<Footer />` sebagai bagian standar layout agar otomatis dipakai di `/`, `/id/`, indeks artikel, dan detail artikel.
+- [x] **Verifikasi & Commit F1:**
+  - [x] Uji `bun run check` (`PASS`) dan `bun run build` (`PASS`).
+  - [x] Commit lokal F1 oleh Lead (`feat(layout): implement bilingual sticky navbar, accessible mobile drawer, and compliant footer`).
 
 ---
 
@@ -151,11 +151,11 @@ Persetujuan atas plan ini mencakup penunjukan dua reviewer independen lintas kel
 > Delegasi: worker (`codex/gpt-6.2-sol`, worktree terpisah, paralel di Gelombang 2)
 
 - [ ] **Buat `src/components/sections/Hero.astro`:**
-  - [ ] Terima props `{ lang: Locale }`; ambil copy dari `src/data/home.ts` dan foto `hero-wellness.png` via `astro:assets` `<Image loading="eager" fetchpriority="high" />`.
+  - [ ] Terima props `{ lang: Locale }`; ambil copy dari `src/data/home.ts` dan foto `hero-wellness.jpg` via `astro:assets` `<Image loading="eager" fetchpriority="high" />`.
   - [ ] Tampilkan exact headline EN `"Age Well. Feel Strong. Live Better."` (dan padanan ID `"Menua dengan Sehat. Tetap Kuat. Hidup Lebih Bermakna."`), exact subheadline, primary CTA `"START YOUR WELLNESS JOURNEY"` / `"MULAI PERJALANAN WELLNESS ANDA"` menuju `#consultation`, serta micro-link `"Explore Our Approach"` menuju `#approach`.
   - [ ] Pastikan H1 maksimal 2–3 baris di desktop, seluruh CTA above-the-fold pada `1280x800` tanpa overflow pada `360px`.
 - [ ] **Buat `src/components/sections/About.astro`:**
-  - [ ] Gunakan `id="about"`, layout asimetris 2 kolom editorial (narasi kanan/kiri berpasangan dengan `about-lifestyle.png` di frame halus slate-mist), body text minimum `17px` (`text-[1.0625rem]` / `leading-relaxed`) untuk kenyamanan pembaca wanita usia 35–55 tahun.
+  - [ ] Gunakan `id="about"`, layout asimetris 2 kolom editorial (narasi kanan/kiri berpasangan dengan `about-lifestyle.jpg` di frame halus slate-mist), body text minimum `17px` (`text-[1.0625rem]` / `leading-relaxed`) untuk kenyamanan pembaca wanita usia 35–55 tahun.
 - [ ] **Buat `src/components/sections/Approach.astro`:**
   - [ ] Gunakan `id="approach"`, tampilkan 4 pilar wajib: (01) *Fat Loss & Body Transformation*, (02) *Metabolic Health*, (03) *Healthy Aging*, (04) *Nutrition & Wellness Support*.
   - [ ] Desain grid 2x2 atau 4-kolom editorial bernomor bersih dengan hairline border `#DDE3E6` dan aksen Mint-Teal lembut tanpa ikon SVG generik murahan maupun kartu SaaS bising.
@@ -175,7 +175,7 @@ Persetujuan atas plan ini mencakup penunjukan dua reviewer independen lintas kel
 - [ ] **Buat `src/components/sections/WhyMyFavorite.astro`:**
   - [ ] Gunakan `id="why-my-favorite"`, tampilkan 5 keunggulan wajib dari brief (*Personalized Wellness Approach*, *Holistic Lifestyle Guidance*, *Focus on Long-Term Wellness*, *Nutrition and Lifestyle Education*, *Supportive Consultation*) dengan layout editorial 2-kolom daftar bernomor (editorial index list + ringkasan komitmen brand).
 - [ ] **Buat `src/components/sections/Founder.astro`:**
-  - [ ] Gunakan `id="founder"`, tampilkan portrait `founder-portrait.png` rasio `4:5`, nama/kredensial, cerita singkat, filosofi wellness, alasan membangun brand, dan quote Founder dari `src/data/site.ts` (placeholder `[CLIENT INPUT]` tampil rapi tanpa tag komentar mentah yang merusak UI).
+  - [ ] Gunakan `id="founder"`, tampilkan portrait `founder-portrait.jpg` rasio `3:4`, nama/kredensial, cerita singkat, filosofi wellness, alasan membangun brand, dan quote Founder dari `src/data/site.ts` (placeholder `[CLIENT INPUT]` tampil rapi tanpa tag komentar mentah yang merusak UI).
 - [ ] **Buat `src/components/sections/ConsultationForm.astro`:**
   - [ ] Gunakan `id="consultation"`, susun 2 kolom: kiri berisi ajakan konsultasi + Direct Contact Card (`displayPhone`, `email`, jam operasional, note non-medis); kanan berisi form 4 field:
     1. Full Name / Nama Lengkap (`required`)
@@ -210,7 +210,7 @@ Persetujuan atas plan ini mencakup penunjukan dua reviewer independen lintas kel
 - [ ] **Aturan Mutlak Isi 10 Artikel:**
   - Panjang substansial terstruktur (`650–900` kata per artikel dengan `H2`, `H3`, poin praktis harian yang edukatif & berbasis pemahaman sains).
   - Nol penyebutan merek produk/suplemen pihak ketiga, nol klaim medis/diagnosis/pengobatan penyakit, nol janji penurunan angka berat badan, nol AI tells (tanpa *not just/bukan sekadar*, *no X no Y*, *game-changer*, *revolusioner*, dan nol em-dash pada judul/subjudul).
-  - Frontmatter `coverImage` mengacu ke `../../../assets/images/<file>.png` sesuai topiknya.
+  - Frontmatter `coverImage` mengacu ke `../../../assets/images/<file>.jpg` sesuai topiknya.
 - [ ] **Buat Komponen Journal (`src/components/journal/`):**
   - [ ] `ArticleCard.astro`: kartu editorial bersih dengan cover `<Image />`, kategori pill, reading time, judul, ringkasan, dan link deskriptif.
   - [ ] `JournalPreview.astro`: seksi `id="healthy-aging"` untuk Homepage yang menampilkan 3 artikel `featured` sesuai locale + tombol CTA `"View All Articles"` (`/healthy-aging`) atau `"Lihat Semua Artikel"` (`/id/healthy-aging`).

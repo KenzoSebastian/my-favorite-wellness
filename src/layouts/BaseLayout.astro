@@ -10,6 +10,8 @@ import type { Locale } from '../data/navigation';
 import { NAV_UI } from '../data/navigation';
 import { BRAND, SITE_URL } from '../data/site';
 import { buildHreflangUrls } from '../lib/i18n';
+import Navbar from '../components/layout/Navbar.astro';
+import Footer from '../components/layout/Footer.astro';
 
 interface Props {
   lang: Locale;
@@ -88,10 +90,10 @@ const ui = NAV_UI[lang];
     >
       {ui.skipToContent}
     </a>
-    <slot name="header" />
+    <Navbar lang={lang} currentPath={canonicalPath} alternatePaths={alternatePaths} />
     <main id="main-content" class="w-full max-w-full flex-1 overflow-x-hidden">
       <slot />
     </main>
-    <slot name="footer" />
+    <Footer lang={lang} currentPath={canonicalPath} alternatePaths={alternatePaths} />
   </body>
 </html>
